@@ -1,125 +1,59 @@
-import { motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { articles } from "../data/articles";
-import authorImg from "../assets/tof.jpeg";
+import { formatDate, tx, useLang } from "../i18n";
 
-const blogPosts = articles.slice(0, 3).map((a, i) => ({ ...a, featured: i === 0 }));
+const T = {
+  fr: { title: "Derniers articles", sub: "Retours d'expérience et tutoriels issus de mes projets et missions.", all: "Tous les articles", featured: "Article à la une", read: "Lire" },
+  en: { title: "Latest articles", sub: "Lessons learned and tutorials from my projects and assignments.", all: "All articles", featured: "Featured article", read: "Read" },
+  de: { title: "Neueste Artikel", sub: "Erfahrungsberichte und Tutorials aus meinen Projekten und Einsätzen.", all: "Alle Artikel", featured: "Hervorgehobener Artikel", read: "Lesen" },
+};
+
+const blogPosts = articles.slice(0, 3);
 
 const Blog = () => {
-  const featured = blogPosts.find((p) => p.featured);
-  const others = blogPosts.filter((p) => !p.featured);
+  const { lang } = useLang();
+  const t = T[lang];
 
   return (
-    <section id="blog-preview" className="relative py-24 lg:py-32 bg-[#f8f6f3]">
+    <section id="blog-preview" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
+      <div className="absolute top-0 left-0 right-0 section-divider" />
+
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-[#ff6b00] text-xs font-semibold uppercase tracking-[0.2em]">
-              Blog
-            </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-[#0c0a2e] mt-4 leading-tight">
-              Derniers articles
-            </h2>
-            <p className="text-gray-500 mt-4 text-base max-w-xl leading-relaxed">
-              Retours d'expérience et tutoriels issus de mes projets et missions.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <Link
-              to="/blog"
-              className="inline-flex items-center px-6 py-3 rounded-full border-2 border-[#0c0a2e] text-[#0c0a2e] text-sm font-semibold hover:bg-[#0c0a2e] hover:text-white transition-all duration-300"
-            >
-              Tous les articles
-            </Link>
-          </motion.div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Featured article */}
-          {featured && (
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="group"
-            >
-              <Link to={`/blog/${featured.slug}`}>
-                <div className={`relative h-80 lg:h-full min-h-[400px] rounded-2xl overflow-hidden bg-gradient-to-br ${featured.gradient} p-8 flex flex-col justify-between shadow-lg group-hover:shadow-xl transition-shadow duration-300`}>
-                  <div>
-                    <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">
-                      Article à la une
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-2xl lg:text-3xl font-bold text-white leading-snug mb-4 drop-shadow-sm">
-                      {featured.title}
-                    </h3>
-                    <p className="text-white/80 text-sm leading-relaxed mb-4 max-w-md">
-                      {featured.excerpt}
-                    </p>
-                    <div className="flex items-center gap-4">
-                      <div className="flex items-center gap-2">
-                        <img src={authorImg} alt="Boris Lontsie" className="w-8 h-8 rounded-full object-cover border border-white/30" />
-                        <span className="text-white/90 text-sm font-medium">Boris Lontsie</span>
-                      </div>
-                      <span className="flex items-center gap-1 text-white/70 text-xs">
-                        <Clock className="w-3 h-3" /> {featured.readTime}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
-          )}
-
-          {/* Other articles */}
-          <div className="flex flex-col gap-6">
-            {others.map((post, i) => (
-              <motion.div
-                key={post.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="group"
-              >
-                <Link to={`/blog/${post.slug}`} className="flex gap-5 items-start bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all duration-300">
-                  <div className={`shrink-0 w-28 h-24 rounded-xl overflow-hidden bg-gradient-to-br ${post.gradient}`} />
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-display text-base font-bold text-[#0c0a2e] leading-snug mb-2 group-hover:text-[#ff6b00] transition-colors line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-gray-500 leading-relaxed mb-3 line-clamp-2">
-                      {post.excerpt}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3 text-xs text-gray-400">
-                        <span className="font-medium text-[#0c0a2e]">Boris Lontsie</span>
-                        <span>{post.date}</span>
-                      </div>
-                      <span className="flex items-center gap-1 text-xs font-semibold text-[#ff6b00]">
-                        Lire <ArrowRight className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 className="text-[#D4F23C] text-sm font-medium mb-4">Blog — {t.title}</h2>
+            <p className="text-gray-400 max-w-xl">{t.sub}</p>
           </div>
+          <Link to="/blog" className="inline-flex items-center gap-2 text-[#F2F2EC] hover:text-[#D4F23C] transition-colors">
+            {t.all} <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
+
+        <ul className="border-t border-white/10">
+          {blogPosts.map((post) => (
+            <li key={post.slug}>
+              <Link
+                to={`/blog/${post.slug}`}
+                className="group grid grid-cols-1 md:grid-cols-[10rem_1fr_auto] gap-x-10 gap-y-2 items-baseline py-10 border-b border-white/10"
+              >
+                <span className="text-sm text-gray-500">{formatDate(post.date, lang)}</span>
+                <div>
+                  <p className="text-sm text-[#D4F23C] mb-2">{tx(post.category, lang)}</p>
+                  <h3 className="font-display text-2xl sm:text-4xl leading-[1.05] text-[#F2F2EC]/60 group-hover:text-[#F2F2EC] transition-colors duration-300">
+                    {tx(post.title, lang)}
+                  </h3>
+                  <p className="mt-3 max-w-2xl text-gray-500 group-hover:text-gray-300 leading-relaxed transition-colors duration-300">
+                    {tx(post.excerpt, lang)}
+                  </p>
+                </div>
+                <span className="flex items-center gap-2 text-sm text-gray-500 group-hover:text-[#D4F23C] transition-colors">
+                  <Clock className="w-3.5 h-3.5" /> {post.readTime}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

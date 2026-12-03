@@ -1,23 +1,61 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Menu, X, ArrowRight, Globe } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { LANGS, useLang } from "../i18n";
+
+const T = {
+  fr: { contact: "Me contacter" },
+  en: { contact: "Contact me" },
+  de: { contact: "Kontakt" },
+};
+
 
 const navLinks = [
-  { label: "Accueil", href: "/#hero", sectionId: "hero" },
-  { label: "À propos", href: "/#about", sectionId: "about" },
-  { label: "Compétences", href: "/#skills", sectionId: "skills" },
-  { label: "Projets", href: "/#projects", sectionId: "projects" },
-  { label: "Parcours", href: "/#experiences", sectionId: "experiences" },
-  { label: "Blog", href: "/blog", sectionId: null },
-  { label: "Contact", href: "/#contact", sectionId: "contact" },
+  { label: { fr: "Accueil", en: "Home", de: "Start" }, href: "/#hero", sectionId: "hero" },
+  { label: { fr: "À propos", en: "About", de: "Über mich" }, href: "/#about", sectionId: "about" },
+  { label: { fr: "Compétences", en: "Skills", de: "Kompetenzen" }, href: "/#skills", sectionId: "skills" },
+  { label: { fr: "Projets", en: "Projects", de: "Projekte" }, href: "/#projects", sectionId: "projects" },
+  { label: { fr: "Parcours", en: "Journey", de: "Werdegang" }, href: "/#experiences", sectionId: "experiences" },
+  { label: { fr: "Blog", en: "Blog", de: "Blog" }, href: "/blog", sectionId: null },
+  { label: { fr: "Contact", en: "Contact", de: "Kontakt" }, href: "/#contact", sectionId: "contact" },
 ];
+
+const LANG_LABEL = { fr: "Langue", en: "Language", de: "Sprache" };
+const LANG_NAMES = { fr: "Français", en: "English", de: "Deutsch" };
+
+// Sélecteur de langue du menu, tout en haut à droite, là où on le cherche d'habitude.
+const LangSwitcher = () => {
+  const { lang, setLang } = useLang();
+  return (
+    <div role="group" aria-label={LANG_LABEL[lang]} className="flex items-center gap-0.5 p-1 rounded-full bg-white/5 border border-white/10">
+      <Globe className="hidden sm:block w-4 h-4 mx-1.5 text-gray-400" aria-hidden="true" />
+      {LANGS.map((l) => (
+        <button
+          key={l}
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          aria-label={LANG_NAMES[l]}
+          lang={l}
+          className={`px-2.5 py-1.5 rounded-full text-xs font-semibold uppercase transition-all duration-300 ${
+            lang === l ? "bg-[#D4F23C] text-[#0A0A0A]" : "text-gray-400 hover:text-[#F2F2EC]"
+          }`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const location = useLocation();
+  const navigate = useNavigate();
+  const { lang } = useLang();
+  const t = T[lang];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -66,7 +104,7 @@ const Header = () => {
     if (href.startsWith("/#")) {
       const id = href.slice(2);
       if (location.pathname !== "/") {
-        window.location.href = href;
+        navigate(href);
       } else {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -82,7 +120,7 @@ const Header = () => {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#0c0a2e]/90 backdrop-blur-2xl border-b border-white/5 shadow-lg"
+            ? "bg-[#0A0A0A]/90 backdrop-blur-2xl border-b border-white/5 shadow-lg"
             : "bg-transparent"
         }`}
       >
@@ -91,7 +129,7 @@ const Header = () => {
             <Link to="/" className="flex items-center" onClick={() => setActiveSection("hero")}>
               <span className="font-display text-3xl font-black italic">
                 <span className="text-white">Bor</span>
-                <span className="text-[#ff6b00]">is</span>
+                <span className="text-[#D4F23C]">is</span>
               </span>
             </Link>
 
@@ -103,14 +141,14 @@ const Header = () => {
                     key={link.href}
                     to="/blog"
                     className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                      active ? "text-[#ff6b00]" : "text-gray-300 hover:text-white"
+                      active ? "text-[#D4F23C]" : "text-gray-300 hover:text-white"
                     }`}
                   >
-                    {link.label}
+                    {link.label[lang]}
                     {active && (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#ff6b00]"
+                        className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#D4F23C]"
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -121,14 +159,14 @@ const Header = () => {
                     href={link.href}
                     onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
                     className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                      active ? "text-[#ff6b00]" : "text-gray-300 hover:text-white"
+                      active ? "text-[#D4F23C]" : "text-gray-300 hover:text-white"
                     }`}
                   >
-                    {link.label}
+                    {link.label[lang]}
                     {active && (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#ff6b00]"
+                        className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#D4F23C]"
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -137,15 +175,17 @@ const Header = () => {
               })}
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <a
                 href="/#contact"
                 onClick={(e) => { e.preventDefault(); handleNavClick("/#contact"); }}
-                className="hidden lg:flex items-center gap-2 px-6 py-2.5 rounded-md bg-[#ff6b00] text-white text-sm font-semibold uppercase tracking-wide hover:bg-[#e85d00] transition-all duration-300"
+                className="hidden lg:flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#D4F23C] text-[#0A0A0A] text-sm font-semibold hover:bg-[#C2E02A] transition-all duration-300"
               >
-                Me contacter
+                {t.contact}
                 <ArrowRight className="w-4 h-4" />
               </a>
+
+              <LangSwitcher />
 
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -177,7 +217,7 @@ const Header = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="absolute right-0 top-0 h-full w-80 bg-[#0c0a2e]/95 backdrop-blur-2xl border-l border-white/5 p-8 pt-24"
+              className="absolute right-0 top-0 h-full w-80 bg-[#0A0A0A]/95 backdrop-blur-2xl border-l border-white/5 p-8 pt-24"
             >
               <div className="flex flex-col gap-2">
                 {navLinks.map((link, i) => {
@@ -194,20 +234,20 @@ const Header = () => {
                           to="/blog"
                           onClick={() => setMobileOpen(false)}
                           className={`block px-4 py-3.5 rounded-xl text-lg transition-all ${
-                            active ? "text-[#ff6b00] bg-[#ff6b00]/10" : "text-gray-300 hover:text-white hover:bg-white/5"
+                            active ? "text-[#D4F23C] bg-[#D4F23C]/10" : "text-gray-300 hover:text-white hover:bg-white/5"
                           }`}
                         >
-                          {link.label}
+                          {link.label[lang]}
                         </Link>
                       ) : (
                         <a
                           href={link.href}
                           onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
                           className={`block px-4 py-3.5 rounded-xl text-lg transition-all ${
-                            active ? "text-[#ff6b00] bg-[#ff6b00]/10" : "text-gray-300 hover:text-white hover:bg-white/5"
+                            active ? "text-[#D4F23C] bg-[#D4F23C]/10" : "text-gray-300 hover:text-white hover:bg-white/5"
                           }`}
                         >
-                          {link.label}
+                          {link.label[lang]}
                         </a>
                       )}
                     </motion.div>
@@ -219,9 +259,9 @@ const Header = () => {
                 <a
                   href="/#contact"
                   onClick={(e) => { e.preventDefault(); handleNavClick("/#contact"); }}
-                  className="flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-lg bg-[#ff6b00] text-white font-semibold uppercase"
+                  className="flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-full bg-[#D4F23C] text-[#0A0A0A] font-semibold"
                 >
-                  Me contacter
+                  {t.contact}
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>

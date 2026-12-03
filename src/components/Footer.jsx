@@ -1,14 +1,21 @@
 import { FaGithub, FaLinkedin, FaTwitter, FaWhatsapp } from "react-icons/fa";
 import { ArrowUp } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLang } from "../i18n";
+
+const T = {
+  fr: { bio: "Développeur Full-Stack & étudiant en Génie Logiciel à l'ENSPD. Passionné par la création de solutions digitales performantes.", nav: "Navigation", social: "Réseaux sociaux", available: "Disponible pour freelance & opportunités", rights: "Tous droits réservés.", top: "Retour en haut" },
+  en: { bio: "Full-Stack Developer & Software Engineering student at ENSPD. Passionate about building high-performing digital solutions.", nav: "Navigation", social: "Social media", available: "Available for freelance work & opportunities", rights: "All rights reserved.", top: "Back to top" },
+  de: { bio: "Full-Stack-Entwickler & Student der Softwaretechnik an der ENSPD. Leidenschaftlich bei der Entwicklung leistungsstarker digitaler Lösungen.", nav: "Navigation", social: "Soziale Netzwerke", available: "Verfügbar für Freelance-Aufträge & Angebote", rights: "Alle Rechte vorbehalten.", top: "Nach oben" },
+};
 
 const footerLinks = [
-  { label: "Accueil", href: "/#hero" },
-  { label: "À propos", href: "/#about" },
-  { label: "Compétences", href: "/#skills" },
-  { label: "Projets", href: "/#projects" },
-  { label: "Blog", href: "/blog", isRoute: true },
-  { label: "Contact", href: "/#contact" },
+  { label: { fr: "Accueil", en: "Home", de: "Start" }, href: "/#hero" },
+  { label: { fr: "À propos", en: "About", de: "Über mich" }, href: "/#about" },
+  { label: { fr: "Compétences", en: "Skills", de: "Kompetenzen" }, href: "/#skills" },
+  { label: { fr: "Projets", en: "Projects", de: "Projekte" }, href: "/#projects" },
+  { label: { fr: "Blog", en: "Blog", de: "Blog" }, href: "/blog", isRoute: true },
+  { label: { fr: "Contact", en: "Contact", de: "Kontakt" }, href: "/#contact" },
 ];
 
 const socialLinks = [
@@ -19,88 +26,70 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const { lang } = useLang();
+  const t = T[lang];
+
   return (
-    <footer className="relative border-t border-white/5 bg-[#0c0a2e]">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          <div>
-            <div className="flex items-center mb-4">
-              <span className="font-display text-2xl font-black italic">
-                <span className="text-white">Bor</span>
-                <span className="text-[#ff6b00]">is</span>
-              </span>
-            </div>
-            <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
-              Développeur Full-Stack & étudiant en Génie Logiciel à l'ENSPD.
-              Passionné par la création de solutions digitales performantes.
-            </p>
-          </div>
+    <footer className="relative bg-[#0A0A0A] border-t border-white/10 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr] gap-12">
+          <p className="text-gray-400 leading-relaxed max-w-xs">{t.bio}</p>
 
-          <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Navigation
-            </h4>
-            <div className="grid grid-cols-2 gap-2">
+          <nav aria-label={t.nav}>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
               {footerLinks.map((link) => (
-                link.isRoute ? (
-                  <Link
-                    key={link.href}
-                    to={link.href}
-                    className="text-sm text-gray-500 hover:text-[#ff6b00] transition-colors py-1"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="text-sm text-gray-500 hover:text-[#ff6b00] transition-colors py-1"
-                  >
-                    {link.label}
-                  </a>
-                )
+                <li key={link.href}>
+                  {link.isRoute ? (
+                    <Link to={link.href} className="text-gray-400 hover:text-[#D4F23C] transition-colors">
+                      {link.label[lang]}
+                    </Link>
+                  ) : (
+                    <a href={link.href} className="text-gray-400 hover:text-[#D4F23C] transition-colors">
+                      {link.label[lang]}
+                    </a>
+                  )}
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
 
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Réseaux sociaux
-            </h4>
-            <div className="flex gap-3 mb-6">
+            <div className="flex gap-2 mb-4">
               {socialLinks.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 hover:text-[#ff6b00] hover:border-[#ff6b00]/30 hover:bg-[#ff6b00]/5 transition-all duration-300"
+                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-[#D4F23C] hover:border-[#D4F23C] transition-all duration-300"
                   aria-label={s.label}
                 >
-                  <s.icon size={16} />
+                  <s.icon size={15} />
                 </a>
               ))}
             </div>
-            <p className="text-xs text-gray-600">
-              Disponible pour freelance & opportunités
-            </p>
+            <p className="text-sm text-gray-500">{t.available}</p>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
-          <p className="text-xs text-gray-600">
-            &copy; {new Date().getFullYear()} Boris Lontsie. Tous droits réservés.
+        <div className="flex items-center justify-between gap-4 mt-16 pt-6 border-t border-white/10">
+          <p className="text-sm text-gray-500">
+            &copy; {new Date().getFullYear()} Boris Lontsie. {t.rights}
           </p>
-
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="w-10 h-10 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 hover:text-[#ff6b00] hover:border-[#ff6b00]/30 transition-all"
-            aria-label="Retour en haut"
+            className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-[#D4F23C] hover:border-[#D4F23C] transition-all"
+            aria-label={t.top}
           >
             <ArrowUp className="w-4 h-4" />
           </button>
         </div>
       </div>
+
+      {/* Signature géante, coupée par le bas de page comme un nom gravé. */}
+      <p aria-hidden="true" className="font-display text-[22vw] leading-[0.8] text-center text-[#F2F2EC]/[0.06] whitespace-nowrap select-none mt-8 -mb-[3vw]">
+        Lontsie
+      </p>
     </footer>
   );
 };

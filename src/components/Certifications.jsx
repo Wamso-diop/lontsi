@@ -1,98 +1,123 @@
-import { motion } from "framer-motion";
-import { Award } from "lucide-react";
-import { FaPython, FaReact, FaLinux} from "react-icons/fa";
+import { FaPython, FaReact, FaLinux, FaNetworkWired } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
 
-import pythonCert from "../assets/python.jpg";
-import devopsCert from "../assets/site.png";
-import linuxCert from "../assets/linux.png";
+import pythonCert from "../assets/python.webp";
+import devopsCert from "../assets/site.webp";
+import linuxCert from "../assets/linux.webp";
+import ciscoCert from "../assets/cisco-networking.webp";
+import { tx, useLang } from "../i18n";
+
+const T = {
+  fr: { verify: "Vérifier le certificat", kicker: "Certifications", title1: "Preuves de compétence &", title2: "apprentissage continu" },
+  en: { verify: "Verify certificate", kicker: "Certifications", title1: "Proof of skills &", title2: "continuous learning" },
+  de: { verify: "Zertifikat prüfen", kicker: "Zertifizierungen", title1: "Kompetenznachweise &", title2: "lebenslanges Lernen" },
+};
 
 const certifications = [
   {
+    title: "Basics of Cisco Networking",
+    provider: "LearnQuest / Coursera",
+    description: {
+      fr: "Fondamentaux des réseaux Cisco : modèles OSI et TCP/IP, adressage IP, commutation, routage et configuration des équipements réseau.",
+      en: "Cisco networking fundamentals: OSI and TCP/IP models, IP addressing, switching, routing and network device configuration.",
+      de: "Grundlagen der Cisco-Netzwerktechnik: OSI- und TCP/IP-Modell, IP-Adressierung, Switching, Routing und Konfiguration von Netzwerkgeräten.",
+    },
+    icon: FaNetworkWired,
+    image: ciscoCert,
+    verify: "https://coursera.org/verify/UMNG1KNHEMLG",
+  },
+  {
     title: "Hands-on Introduction to Linux Commands and Shell Scripting",
     provider: "IBM / Coursera",
+    verify: "https://coursera.org/share/7f14c64321317c36d10300cfc3c69cfd",
     description:
-      "Prise en main des commandes Linux essentielles et introduction au shell scripting pour l'administration système.",
+{
+      fr: "Prise en main des commandes Linux essentielles et introduction au shell scripting pour l'administration système.",
+      en: "Getting started with essential Linux commands and an introduction to shell scripting for system administration.",
+      de: "Einstieg in die wichtigsten Linux-Befehle und Einführung in Shell-Scripting für die Systemadministration.",
+    },
     icon: FaLinux,
     image: linuxCert,
   },
   {
-    title: "Certification Python",
-    provider: "Udemy / Coursera",
+    title: { fr: "Certification Python", en: "Python Certification", de: "Python-Zertifizierung" },
+    provider: "Udemy",
+    verify: "https://www.udemy.com/certificate/UC-d72710b4-c6bc-48fd-9063-d0f9e62f3ccb/",
     description:
-      "Maîtrise avancée de Python orientée développement backend, automatisation et bonnes pratiques professionnelles.",
+{
+      fr: "Maîtrise avancée de Python orientée développement backend, automatisation et bonnes pratiques professionnelles.",
+      en: "Advanced Python skills focused on backend development, automation and professional best practices.",
+      de: "Fortgeschrittene Python-Kenntnisse mit Fokus auf Backend-Entwicklung, Automatisierung und professionelle Best Practices.",
+    },
     icon: FaPython,
     image: pythonCert,
   },
   {
-    title: "Certification React JS",
+    title: { fr: "Certification React JS", en: "React JS Certification", de: "React-JS-Zertifizierung" },
     provider: "Coursera",
     description:
-      "Maîtrise de la bibliothèque React JS pour le développement d'interfaces utilisateur dynamiques et responsives.",
+{
+      fr: "Maîtrise de la bibliothèque React JS pour le développement d'interfaces utilisateur dynamiques et responsives.",
+      en: "Proficiency with the React JS library for building dynamic, responsive user interfaces.",
+      de: "Beherrschung der React-JS-Bibliothek zur Entwicklung dynamischer und responsiver Benutzeroberflächen.",
+    },
     icon: FaReact,
     image: devopsCert,
   }
 ];
 
 const Certifications = () => {
+  const { lang } = useLang();
+  const t = T[lang];
+
   return (
-    <section id="certifications" className="relative py-24 lg:py-32 bg-[#0c0a2e]">
+    <section id="certifications" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16 lg:mb-20"
-        >
-          <span className="text-[#ff6b00] text-xs font-semibold uppercase tracking-[0.2em]">
-            Certifications
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-4">
-            Preuves de compétence &{" "}
-            <span className="gradient-text-warm">apprentissage continu</span>
-          </h2>
-        </motion.div>
+        <h2 className="text-[#D4F23C] text-sm font-medium mb-12">
+          {t.kicker} — {t.title1} {t.title2}
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <ul className="border-t border-white/10">
           {certifications.map((cert, i) => (
-            <motion.div
-              key={cert.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="group glass-card overflow-hidden"
+            <li
+              key={i}
+              className="group grid grid-cols-[1fr_5.5rem] md:grid-cols-[1fr_14rem] gap-5 md:gap-12 items-start md:items-center py-8 md:py-10 border-b border-white/10"
             >
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a2e] via-[#0c0a2e]/40 to-transparent" />
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-black/40 backdrop-blur-sm flex items-center justify-center">
-                  <Award className="w-5 h-5 text-[#ff6b00]" />
-                </div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <cert.icon className="w-6 h-6 text-[#ff6b00]" />
-                  <div>
-                    <h3 className="text-lg font-semibold text-white">{cert.title}</h3>
-                    <p className="text-xs font-medium text-[#ff6b00]">{cert.provider}</p>
-                  </div>
-                </div>
-
-                <p className="text-sm text-gray-400 leading-relaxed">
-                  {cert.description}
+              <div>
+                <p className="flex items-center gap-2 text-sm text-gray-400">
+                  <cert.icon className="w-4 h-4 text-[#D4F23C]" />
+                  {cert.provider}
                 </p>
+                <h3 className="font-display text-2xl sm:text-4xl leading-[1.05] mt-2 text-[#F2F2EC]/60 group-hover:text-[#F2F2EC] transition-colors duration-300">
+                  {tx(cert.title, lang)}
+                </h3>
+                <p className="mt-3 max-w-2xl text-gray-500 group-hover:text-gray-300 leading-relaxed transition-colors duration-300">
+                  {tx(cert.description, lang)}
+                </p>
+                {cert.verify && (
+                  <a
+                    href={cert.verify}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-4 text-sm text-[#F2F2EC] border-b border-[#D4F23C] pb-0.5 hover:text-[#D4F23C] transition-colors"
+                  >
+                    {t.verify} <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
-            </motion.div>
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10">
+                <img loading="lazy" decoding="async"
+                  src={cert.image}
+                  alt={tx(cert.title, lang)}
+                  className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/40 pointer-events-none" />
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

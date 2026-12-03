@@ -1,8 +1,15 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { FaWhatsapp, FaGithub, FaLinkedin } from "react-icons/fa";
-import { Mail, MapPin, Download, Send, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Download, Send } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { tx, useLang } from "../i18n";
+
+const T = {
+  fr: { kicker: "Contact", message: "Message", title1: "Travaillons", title2: "ensemble", intro: "Vous avez un projet en tête ou une opportunité ? Contactez-moi directement.", discuss: "Discutons de votre projet", discussText: "Disponible pour des missions freelance, des opportunités d'emploi ou des collaborations techniques.", findMe: "Retrouvez-moi sur", cv: "Télécharger mon CV", name: "Nom / Entreprise", namePh: "Votre nom", emailPh: "email@exemple.com", subject: "Objet", subjectPh: "Sujet de votre message", messagePh: "Décrivez votre projet ou votre besoin...", send: "Envoyer le message", ok: "Message envoyé avec succès !", error: "Erreur lors de l'envoi. Veuillez réessayer." },
+  en: { kicker: "Contact", message: "Message", title1: "Let's work", title2: "together", intro: "Have a project in mind or an opportunity? Contact me directly.", discuss: "Let's talk about your project", discussText: "Available for freelance assignments, job opportunities or technical collaborations.", findMe: "Find me on", cv: "Download my CV", name: "Name / Company", namePh: "Your name", emailPh: "email@example.com", subject: "Subject", subjectPh: "Subject of your message", messagePh: "Describe your project or your needs...", send: "Send message", ok: "Message sent successfully!", error: "Sending failed. Please try again." },
+  de: { kicker: "Kontakt", message: "Nachricht", title1: "Lassen Sie uns", title2: "zusammenarbeiten", intro: "Sie haben ein Projekt oder ein Angebot? Kontaktieren Sie mich direkt.", discuss: "Sprechen wir über Ihr Projekt", discussText: "Verfügbar für Freelance-Aufträge, Stellenangebote oder technische Zusammenarbeit.", findMe: "Finden Sie mich auf", cv: "Lebenslauf herunterladen", name: "Name / Unternehmen", namePh: "Ihr Name", emailPh: "email@beispiel.de", subject: "Betreff", subjectPh: "Betreff Ihrer Nachricht", messagePh: "Beschreiben Sie Ihr Projekt oder Ihren Bedarf...", send: "Nachricht senden", ok: "Nachricht erfolgreich gesendet!", error: "Fehler beim Senden. Bitte versuchen Sie es erneut." },
+};
 
 const contactInfo = [
   {
@@ -13,8 +20,8 @@ const contactInfo = [
   },
   {
     icon: MapPin,
-    label: "Localisation",
-    value: "Douala, Cameroun",
+    label: { fr: "Localisation", en: "Location", de: "Standort" },
+    value: { fr: "Douala, Cameroun", en: "Douala, Cameroon", de: "Douala, Kamerun" },
     href: null,
   },
   {
@@ -33,6 +40,8 @@ const socialLinks = [
 
 const Contact = () => {
   const formRef = useRef();
+  const { lang } = useLang();
+  const t = T[lang];
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -45,190 +54,110 @@ const Contact = () => {
       )
       .then(
         () => {
-          alert("Message envoyé avec succès !");
+          alert(t.ok);
           formRef.current.reset();
         },
         () => {
-          alert("Erreur lors de l'envoi. Veuillez réessayer.");
+          alert(t.error);
         }
       );
   };
 
   return (
-    <section id="contact" className="relative py-24 lg:py-32 bg-[#0c0a2e]">
+    <section id="contact" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A] overflow-hidden">
       <div className="absolute top-0 left-0 right-0 section-divider" />
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-[#ff6b00]/5 rounded-full blur-[200px]" />
-      <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[#7c3aed]/5 rounded-full blur-[200px]" />
+      {/* Halo lime au ras du sol, comme une lumière derrière l'horizon. */}
+      <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[900px] h-[300px] bg-[#D4F23C]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+        <h2 className="text-[#D4F23C] text-sm font-medium mb-6">
+          {t.kicker} — {t.discuss}
+        </h2>
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16 lg:mb-20"
+          viewport={{ once: true, margin: "-20%" }}
+          transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+          className="font-display text-6xl sm:text-8xl lg:text-[9rem] leading-[0.9] text-[#F2F2EC]"
         >
-          <span className="text-[#ff6b00] text-xs font-semibold uppercase tracking-[0.2em]">
-            Contact
-          </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white mt-4">
-            Travaillons{" "}
-            <span className="gradient-text-warm">ensemble</span>
-          </h2>
-          <p className="text-gray-400 mt-6 max-w-xl mx-auto">
-            Vous avez un projet en tête ou une opportunité ? Contactez-moi directement.
-          </p>
-        </motion.div>
+          {t.title1} {t.title2}
+        </motion.p>
+        <p className="text-gray-400 mt-8 max-w-xl text-lg">{t.intro}</p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-2 space-y-8"
-          >
-            <div>
-              <h3 className="font-display text-xl font-bold text-white mb-2">
-                Discutons de votre projet
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Disponible pour des missions freelance, des opportunités d'emploi
-                ou des collaborations techniques.
-              </p>
-            </div>
-
-            <div className="space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-16 lg:gap-24 mt-20">
+          <div>
+            <ul className="border-t border-white/10">
               {contactInfo.map((info) => (
-                <div key={info.label} className="flex items-center gap-4 group">
-                  <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center group-hover:border-[#ff6b00]/30 group-hover:bg-[#ff6b00]/5 transition-all">
-                    <info.icon className="w-5 h-5 text-gray-400 group-hover:text-[#ff6b00] transition-colors" />
-                  </div>
+                <li key={info.href ?? "location"} className="flex items-center gap-4 py-5 border-b border-white/10">
+                  <info.icon className="w-5 h-5 text-[#D4F23C] shrink-0" />
                   <div>
-                    <p className="text-xs text-gray-500">{info.label}</p>
+                    <p className="text-sm text-gray-500">{tx(info.label, lang)}</p>
                     {info.href ? (
-                      <a
-                        href={info.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-white hover:text-[#ff6b00] transition-colors"
-                      >
-                        {info.value}
+                      <a href={info.href} target="_blank" rel="noopener noreferrer" className="text-xl text-[#F2F2EC] hover:text-[#D4F23C] transition-colors">
+                        {tx(info.value, lang)}
                       </a>
                     ) : (
-                      <p className="text-sm text-white">{info.value}</p>
+                      <p className="text-xl text-[#F2F2EC]">{tx(info.value, lang)}</p>
                     )}
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="pt-4">
-              <p className="text-xs text-gray-500 uppercase tracking-widest mb-4">
-                Retrouvez-moi sur
-              </p>
-              <div className="flex gap-3">
-                {socialLinks.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 hover:text-[#ff6b00] hover:border-[#ff6b00]/30 hover:bg-[#ff6b00]/5 transition-all duration-300"
-                    aria-label={s.label}
-                  >
-                    <s.icon size={16} />
-                  </a>
-                ))}
-              </div>
+            <p className="text-sm text-gray-500 mt-10 mb-4">{t.findMe}</p>
+            <div className="flex gap-3">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-[#D4F23C] hover:border-[#D4F23C] transition-all duration-300"
+                  aria-label={s.label}
+                >
+                  <s.icon size={16} />
+                </a>
+              ))}
             </div>
 
             <a
               href="/LontsieBoris.pdf"
               download="CV_LONTSIE_YEMAGOU_BORIS.pdf"
-              className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white hover:bg-[#ff6b00] hover:border-[#ff6b00] transition-all duration-300 group"
+              className="inline-flex items-center gap-3 mt-10 text-[#F2F2EC] border-b border-[#D4F23C] pb-1 hover:text-[#D4F23C] transition-colors"
             >
               <Download className="w-4 h-4" />
-              Télécharger mon CV
-              <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+              {t.cv}
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-3"
-          >
-            <form
-              ref={formRef}
-              onSubmit={sendEmail}
-              className="glass-card p-8 lg:p-10 space-y-6"
+          <form ref={formRef} onSubmit={sendEmail} className="space-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+              <label className="block">
+                <span className="text-sm text-gray-400">{t.name}</span>
+                <input type="text" name="from_name" required className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors" placeholder={t.namePh} />
+              </label>
+              <label className="block">
+                <span className="text-sm text-gray-400">Email</span>
+                <input type="email" name="from_email" required className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors" placeholder={t.emailPh} />
+              </label>
+            </div>
+            <label className="block">
+              <span className="text-sm text-gray-400">{t.subject}</span>
+              <input type="text" name="subject" className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors" placeholder={t.subjectPh} />
+            </label>
+            <label className="block">
+              <span className="text-sm text-gray-400">{t.message}</span>
+              <textarea name="message" rows="4" required className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors resize-none" placeholder={t.messagePh} />
+            </label>
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#D4F23C] text-[#0A0A0A] font-semibold hover:bg-[#C2E02A] hover:shadow-[0_0_40px_rgba(212,242,60,0.4)] transition-all duration-300"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label className="text-xs text-gray-400 uppercase tracking-wider mb-2 block">
-                    Nom / Entreprise
-                  </label>
-                  <input
-                    type="text"
-                    name="from_name"
-                    required
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-600 transition-all"
-                    placeholder="Votre nom"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-gray-400 uppercase tracking-wider mb-2 block">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    name="from_email"
-                    required
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-600 transition-all"
-                    placeholder="email@exemple.com"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs text-gray-400 uppercase tracking-wider mb-2 block">
-                  Objet
-                </label>
-                <input
-                  type="text"
-                  name="subject"
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-600 transition-all"
-                  placeholder="Sujet de votre message"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs text-gray-400 uppercase tracking-wider mb-2 block">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  rows="5"
-                  required
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-600 resize-none transition-all"
-                  placeholder="Décrivez votre projet ou votre besoin..."
-                />
-              </div>
-
-              <motion.button
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                className="w-full py-4 rounded-xl bg-[#ff6b00] text-white font-semibold flex items-center justify-center gap-2 hover:bg-[#e85d00] transition-all duration-300 uppercase tracking-wide text-sm"
-              >
-                <Send className="w-4 h-4" />
-                Envoyer le message
-              </motion.button>
-            </form>
-          </motion.div>
+              <Send className="w-4 h-4" />
+              {t.send}
+            </button>
+          </form>
         </div>
       </div>
     </section>

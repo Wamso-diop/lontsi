@@ -1,100 +1,103 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-import unitProject from "../assets/preview.png";
-import saleSystem from "../assets/SaleSystem.png";
-import faceAttend from "../assets/face.jpg";
-import ecommerce from "../assets/lexora.png";
-import pdfApp from "../assets/pdf.png";
-import messagingApp from "../assets/sms2.png";
-import pes from "../assets/pes.png";
-import zenstocks from "../assets/zenstoks.jpeg";
-import mymoney from "../assets/money.png";
+import unitProject from "../assets/preview.webp";
+import saleSystem from "../assets/SaleSystem.webp";
+import faceAttend from "../assets/face.webp";
+import ecommerce from "../assets/lexora.webp";
+import pdfApp from "../assets/pdf.webp";
+import messagingApp from "../assets/sms2.webp";
+import pes from "../assets/pes.webp";
+import zenstocks from "../assets/zenstoks.webp";
+import mymoney from "../assets/money.webp";
+import { tx, useLang } from "../i18n";
+import { useActiveIndex } from "../useActiveIndex";
+
+const T = {
+  fr: { more: (n) => `Voir les ${n} autres projets`, less: "Afficher moins", kicker: "Projets", title1: "Projets concrets &", title2: "solutions réelles", intro: "Chaque projet est une occasion de résoudre un problème réel avec du code propre et des technologies modernes.", all: "Voir tout", code: "Code source", demo: "Démo live" },
+  en: { more: (n) => `See the other ${n} projects`, less: "Show less", kicker: "Projects", title1: "Concrete projects &", title2: "real solutions", intro: "Every project is a chance to solve a real problem with clean code and modern technologies.", all: "See all", code: "Source code", demo: "Live demo" },
+  de: { more: (n) => `Die anderen ${n} Projekte ansehen`, less: "Weniger anzeigen", kicker: "Projekte", title1: "Konkrete Projekte &", title2: "echte Lösungen", intro: "Jedes Projekt ist eine Gelegenheit, ein echtes Problem mit sauberem Code und modernen Technologien zu lösen.", all: "Alle ansehen", code: "Quellcode", demo: "Live-Demo" },
+};
 
 const projects = [
   {
 
     title: "ZenStocks",
     description:
-      "SaaS de gestion d'inventaire destiné aux commerçants africains, pour suivre stocks et ventes en temps réel.",
+      { fr: "SaaS de gestion d'inventaire destiné aux commerçants africains, pour suivre stocks et ventes en temps réel.", en: "Inventory management SaaS for African retailers, to track stock and sales in real time.", de: "Bestandsverwaltungs-SaaS für afrikanische Händler, um Lager und Verkäufe in Echtzeit zu verfolgen." },
     tech: ["React", "FastAPI"],
     github: null,
     demo: "https://zenstocks-web.vercel.app/",
     image: zenstocks,
-    featured: true,
   },
   {
     title: "MyMoney",
     description:
-      "Application web full-stack de gestion des finances personnelles : suivi des revenus et dépenses, budgets par catégorie et historique en temps réel.",
+      { fr: "Application web full-stack de gestion des finances personnelles : suivi des revenus et dépenses, budgets par catégorie et historique en temps réel.", en: "Full-stack personal finance web app: income and expense tracking, budgets by category and real-time history.", de: "Full-Stack-Webanwendung für persönliche Finanzen: Einnahmen- und Ausgabenverfolgung, Budgets nach Kategorie und Echtzeit-Verlauf." },
     tech: ["FastAPI", "PostgreSQL", "React"],
     github: "https://github.com/Wamso-diop/MyMoney",
     demo: "https://my-money-gamma-seven.vercel.app",
     image: mymoney,
-    featured: true,
   },
   {
-    title: "Pôle d'Excellence",
+    title: { fr: "Pôle d'Excellence", en: "Pôle d'Excellence", de: "Pôle d'Excellence" },
     description:
-      "Plateforme web présentant les activités et services du Pôle d'Excellence.",
+      { fr: "Plateforme web présentant les activités et services du Pôle d'Excellence.", en: "Website presenting the activities and services of Pôle d'Excellence.", de: "Webplattform, die die Aktivitäten und Dienstleistungen des Pôle d'Excellence vorstellt." },
     tech: ["React", "JavaScript"],
     github: null,
     demo: "https://www.poledexcellence.com/fr",
     image: pes,
-    featured: true,
   },
-  {  title: "Plateforme Projets Universitaires",
+  {  title: { fr: "Plateforme Projets Universitaires", en: "University Projects Platform", de: "Plattform für Universitätsprojekte" },
     description:
-      "API de gestion de projets étudiants pour l'Université de Douala. Interface moderne avec gestion complète des workflows académiques.",
+      { fr: "API de gestion de projets étudiants pour l'Université de Douala. Interface moderne avec gestion complète des workflows académiques.", en: "Student project management API for the University of Douala. Modern interface with full management of academic workflows.", de: "API zur Verwaltung studentischer Projekte für die Universität Douala. Moderne Oberfläche mit vollständiger Verwaltung akademischer Abläufe." },
     tech: ["Python", "FastAPI", "JavaScript"],
     github: "https://github.com/Wamso-diop/uniProjet",
     demo: "https://uniproject-alpha.vercel.app/",
     image: unitProject,
-    featured: true,
   },
   {
-    title: "Système de Vente en Ligne",
+    title: { fr: "Système de Vente en Ligne", en: "Online Sales System", de: "Online-Verkaufssystem" },
     description:
-      "Plateforme e-commerce avec gestion de produits, panier dynamique et paiement sécurisé via Stripe.",
+      { fr: "Plateforme e-commerce avec gestion de produits, panier dynamique et paiement sécurisé via Stripe.", en: "E-commerce platform with product management, dynamic cart and secure payment via Stripe.", de: "E-Commerce-Plattform mit Produktverwaltung, dynamischem Warenkorb und sicherer Zahlung über Stripe." },
     tech: ["Django", "React", "Stripe"],
     github: "https://github.com/Wamso-diop/SaleSystem",
     demo: "https://salesystem.vercel.app/",
     image: saleSystem,
-    featured: true,
   },
   {
-    title: "FaceAttend – Reconnaissance Faciale",
+    title: { fr: "FaceAttend – Reconnaissance Faciale", en: "FaceAttend – Facial Recognition", de: "FaceAttend – Gesichtserkennung" },
     description:
-      "Système intelligent de suivi de présence par reconnaissance faciale, conçu pour le milieu éducatif.",
+      { fr: "Système intelligent de suivi de présence par reconnaissance faciale, conçu pour le milieu éducatif.", en: "Smart attendance tracking system using facial recognition, designed for schools.", de: "Intelligentes Anwesenheitssystem mit Gesichtserkennung, entwickelt für den Bildungsbereich." },
     tech: ["Python", "OpenCV", "FastAPI"],
     github: "https://github.com/Wamso-diop/faceID",
     demo: null,
     image: faceAttend,
-    featured: true,
   },
   {
-    title: "Plateforme E-Commerce",
+    title: { fr: "Plateforme E-Commerce", en: "E-Commerce Platform", de: "E-Commerce-Plattform" },
     description:
-      "Solution e-commerce complète avec panier dynamique et gestion des commandes en temps réel.",
+      { fr: "Solution e-commerce complète avec panier dynamique et gestion des commandes en temps réel.", en: "Complete e-commerce solution with dynamic cart and real-time order management.", de: "Komplette E-Commerce-Lösung mit dynamischem Warenkorb und Echtzeit-Bestellverwaltung." },
     tech: ["Django", "React", "Stripe"],
     github: "https://github.com/Wamso-diop/RADIOS",
     demo: null,
     image: ecommerce,
   },
   {
-    title: "App de Lecture PDF",
+    title: { fr: "App de Lecture PDF", en: "PDF Reader App", de: "PDF-Lese-App" },
     description:
-      "Application desktop pour extraire, analyser et lire des documents PDF. Optimisée pour l'automatisation documentaire.",
+      { fr: "Application desktop pour extraire, analyser et lire des documents PDF. Optimisée pour l'automatisation documentaire.", en: "Desktop app to extract, analyse and read PDF documents. Optimised for document automation.", de: "Desktop-Anwendung zum Extrahieren, Analysieren und Lesen von PDF-Dokumenten. Optimiert für Dokumentenautomatisierung." },
     tech: ["Python", "Tkinter", "PyPDF2"],
     github: "https://github.com/ton/repo-pdf",
     demo: null,
     image: pdfApp,
   },
   {
-    title: "Système d'Envoi de Messages",
+    title: { fr: "Système d'Envoi de Messages", en: "Messaging System", de: "Nachrichtenversandsystem" },
     description:
-      "Plateforme backend pour l'envoi de SMS et emails en temps réel avec authentification JWT.",
+      { fr: "Plateforme backend pour l'envoi de SMS et emails en temps réel avec authentification JWT.", en: "Backend platform for sending SMS and emails in real time with JWT authentication.", de: "Backend-Plattform für den Echtzeitversand von SMS und E-Mails mit JWT-Authentifizierung." },
     tech: ["FastAPI", "Twilio", "JWT"],
     github: "https://github.com/Wamso-diop/ashtag",
     demo: null,
@@ -102,187 +105,115 @@ const projects = [
   },
 ];
 
+const ProjectLinks = ({ project, t }) => (
+  <div className="flex items-center gap-5 text-sm">
+    {project.github && (
+      <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-[#D4F23C] transition-colors">
+        <FaGithub size={14} /> {t.code}
+      </a>
+    )}
+    {project.demo && (
+      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-[#D4F23C] transition-colors">
+        <ArrowUpRight size={14} /> {t.demo}
+      </a>
+    )}
+  </div>
+);
+
 const Projects = () => {
-  const featured = projects.filter((p) => p.featured);
-  const others = projects.filter((p) => !p.featured);
+  const { lang } = useLang();
+  const t = T[lang];
+  const [active, setActive, register] = useActiveIndex();
+  // Téléphone : on montre les premiers projets, le reste sur demande (la page restait interminable).
+  const [showAll, setShowAll] = useState(false);
+  const MOBILE_COUNT = 4;
+  const current = projects[active];
 
   return (
-    <section id="projects" className="relative py-24 lg:py-32 bg-[#f8f6f3]">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-[#ff6b00] text-xs font-semibold uppercase tracking-[0.2em]">
-              Projets
-            </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-[#0c0a2e] mt-4 leading-tight">
-              Projets concrets &{" "}
-              <span className="text-[#ff6b00]">solutions réelles</span>
-            </h2>
-            <p className="text-gray-500 mt-4 text-base max-w-xl leading-relaxed">
-              Chaque projet est une occasion de résoudre un problème réel avec du code
-              propre et des technologies modernes.
-            </p>
-          </motion.div>
+    <section id="projects" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
+      <div className="absolute top-0 left-0 right-0 section-divider" />
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <a
-              href="#projects"
-              className="inline-flex items-center px-6 py-3 rounded-full border-2 border-[#0c0a2e] text-[#0c0a2e] text-sm font-semibold uppercase tracking-wide hover:bg-[#0c0a2e] hover:text-white transition-all duration-300"
-            >
-              Voir tout
-            </a>
-          </motion.div>
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20">
+        {/* Aperçu fixe : il suit le projet lu (ou survolé) à droite. */}
+        <div className="lg:sticky lg:top-32 self-start">
+          <h2 className="text-[#D4F23C] text-sm font-medium mb-6">
+            {t.kicker} — {t.title1} {t.title2}
+          </h2>
+          <p className="text-gray-400 max-w-md leading-relaxed">{t.intro}</p>
+
+          <div className="hidden lg:block mt-10">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-[#161616] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(212,242,60,0.25)]">
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={current.image}
+                  src={current.image}
+                  alt={tx(current.title, lang)}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+                  className="absolute inset-0 w-full h-full object-cover object-left-top"
+                />
+              </AnimatePresence>
+              {/* Reflet de vitre sur l'écran. */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/40 pointer-events-none" />
+            </div>
+            <div className="flex items-center justify-between mt-5">
+              <p className="text-lg text-gray-400">{tx(current.title, lang)}</p>
+              <ProjectLinks project={current} t={t} />
+            </div>
+          </div>
         </div>
 
-        {/* Featured projects */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          {featured.map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500"
-            >
-              <div className="relative h-52 overflow-hidden">
-                <img
+        <ol>
+          {projects.map((project, i) => {
+            const isActive = i === active;
+            return (
+              <li
+                key={project.image}
+                ref={register(i)}
+                onMouseEnter={() => setActive(i)}
+                className={`py-8 sm:py-10 first:pt-0 border-b border-white/10 last:border-0 ${!showAll && i >= MOBILE_COUNT ? "hidden lg:block" : ""}`}
+              >
+                <img loading="lazy" decoding="async"
                   src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  alt={tx(project.title, lang)}
+                  className="lg:hidden w-full aspect-[16/10] object-cover object-left-top rounded-xl border border-white/10 mb-6"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-white hover:bg-[#ff6b00] transition-colors"
-                  >
-                    <FaGithub size={20} />
-                  </a>
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-white hover:bg-[#ff6b00] transition-colors"
-                    >
-                      <ExternalLink size={20} />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-1 rounded-full bg-[#ff6b00]/10 text-[#ff6b00] text-xs font-medium"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <h3 className="font-display text-lg font-bold text-[#0c0a2e] mb-2 group-hover:text-[#ff6b00] transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div className="flex items-center gap-4 mt-5 pt-5 border-t border-gray-100">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#ff6b00] transition-colors"
-                  >
-                    <FaGithub size={14} />
-                    Code source
-                  </a>
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#ff6b00] transition-colors"
-                    >
-                      <ArrowUpRight size={14} />
-                      Démo live
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Other projects */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {others.map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
-            >
-              <div className="relative h-40 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-white hover:bg-[#ff6b00] transition-colors"
-                  >
-                    <FaGithub size={16} />
-                  </a>
-                </div>
-              </div>
-
-              <div className="p-5">
                 <div className="flex flex-wrap gap-2 mb-3">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-xs"
-                    >
-                      {t}
+                  {project.tech.map((tech) => (
+                    <span key={tech} className="px-2.5 py-1 rounded-full border border-white/10 text-xs text-gray-400">
+                      {tech}
                     </span>
                   ))}
                 </div>
-
-                <h3 className="font-display text-base font-bold text-[#0c0a2e] mb-2 group-hover:text-[#ff6b00] transition-colors">
-                  {project.title}
+                <h3
+                  className={`font-display text-3xl sm:text-4xl leading-[1.05] transition-colors duration-500 ${
+                    isActive ? "text-[#F2F2EC]" : "text-[#F2F2EC]/35"
+                  }`}
+                >
+                  {tx(project.title, lang)}
                 </h3>
-
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  {project.description}
+                <p className={`mt-3 leading-relaxed max-w-xl transition-colors duration-500 ${isActive ? "text-gray-300" : "text-gray-500"}`}>
+                  {tx(project.description, lang)}
                 </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                <div className="mt-4 lg:hidden">
+                  <ProjectLinks project={project} t={t} />
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        {projects.length > MOBILE_COUNT && (
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className="lg:hidden lg:col-start-2 justify-self-start -mt-4 inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 text-[#F2F2EC] hover:border-[#D4F23C] hover:text-[#D4F23C] transition-colors"
+          >
+            {showAll ? t.less : t.more(projects.length - MOBILE_COUNT)}
+          </button>
+        )}
       </div>
     </section>
   );

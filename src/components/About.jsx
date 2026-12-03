@@ -1,91 +1,90 @@
 import { motion } from "framer-motion";
-import { Code2, Layers, GraduationCap, Rocket, ArrowUpRight } from "lucide-react";
+import { Code2, Layers, GraduationCap, Rocket } from "lucide-react";
+import { tx, useLang } from "../i18n";
+
+const T = {
+  fr: { kicker: "À propos", title1: "Ingénieur en formation,", title2: "développeur en action", intro: "Je combine une formation académique exigeante à l'ENSPD et une pratique terrain orientée résultats. Chaque projet est une occasion de livrer de la valeur concrète." },
+  en: { kicker: "About", title1: "Engineer in training,", title2: "developer in action", intro: "I combine demanding academic training at ENSPD with hands-on, results-driven practice. Every project is a chance to deliver real value." },
+  de: { kicker: "Über mich", title1: "Ingenieur in Ausbildung,", title2: "Entwickler in Aktion", intro: "Ich verbinde ein anspruchsvolles Studium an der ENSPD mit ergebnisorientierter Praxis. Jedes Projekt ist eine Gelegenheit, echten Mehrwert zu liefern." },
+};
 
 const services = [
   {
     icon: Code2,
-    title: "Développement Web",
-    description:
-      "Applications web complètes avec Python (Django, FastAPI) côté serveur et React côté client. Architecture solide, code propre et performant.",
+    title: { fr: "Développement Web", en: "Web Development", de: "Webentwicklung" },
+    description: {
+      fr: "Applications web complètes avec Python (Django, FastAPI) côté serveur et React côté client. Architecture solide, code propre et performant.",
+      en: "Complete web applications with Python (Django, FastAPI) on the server and React on the client. Solid architecture, clean and fast code.",
+      de: "Komplette Webanwendungen mit Python (Django, FastAPI) auf dem Server und React im Client. Solide Architektur, sauberer und performanter Code.",
+    },
   },
   {
     icon: Layers,
-    title: "Architecture Backend",
-    description:
-      "Conception d'API RESTful sécurisées, bases de données PostgreSQL optimisées, authentification JWT et intégration de services tiers.",
+    title: { fr: "Architecture Backend", en: "Backend Architecture", de: "Backend-Architektur" },
+    description: {
+      fr: "Conception d'API RESTful sécurisées, bases de données PostgreSQL optimisées, authentification JWT et intégration de services tiers.",
+      en: "Design of secure RESTful APIs, optimised PostgreSQL databases, JWT authentication and third-party service integration.",
+      de: "Entwurf sicherer RESTful-APIs, optimierte PostgreSQL-Datenbanken, JWT-Authentifizierung und Integration von Drittanbieterdiensten.",
+    },
   },
   {
     icon: GraduationCap,
-    title: "Ingénierie Logicielle",
-    description:
-      "Formation en Génie Logiciel (GL4) à l'ENSPD. Bases solides en algorithmique, architecture logicielle et ingénierie des systèmes.",
+    title: { fr: "Ingénierie Logicielle", en: "Software Engineering", de: "Softwaretechnik" },
+    description: {
+      fr: "Formation en Génie Logiciel (GL4) à l'ENSPD. Bases solides en algorithmique, architecture logicielle et ingénierie des systèmes.",
+      en: "Software Engineering studies (GL4) at ENSPD. Strong foundations in algorithms, software architecture and systems engineering.",
+      de: "Studium der Softwaretechnik (GL4) an der ENSPD. Solide Grundlagen in Algorithmik, Softwarearchitektur und Systems Engineering.",
+    },
   },
   {
     icon: Rocket,
-    title: "DevOps & Déploiement",
-    description:
-      "En montée de compétence sur Docker, CI/CD et le cloud. Objectif : livrer des solutions fiables, scalables et prêtes pour la production.",
+    title: { fr: "DevOps & Déploiement", en: "DevOps & Deployment", de: "DevOps & Deployment" },
+    description: {
+      fr: "En montée de compétence sur Docker, CI/CD et le cloud. Objectif : livrer des solutions fiables, scalables et prêtes pour la production.",
+      en: "Building my skills in Docker, CI/CD and the cloud. Goal: deliver reliable, scalable, production-ready solutions.",
+      de: "Ich baue meine Kenntnisse in Docker, CI/CD und Cloud aus. Ziel: zuverlässige, skalierbare und produktionsreife Lösungen liefern.",
+    },
   },
 ];
 
 const About = () => {
+  const { lang } = useLang();
+  const t = T[lang];
+
   return (
-    <section id="about" className="relative py-24 lg:py-32 bg-[#0c0a2e]">
+    <section id="about" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 lg:mb-20 gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-2xl"
-          >
-            <span className="text-[#ff6b00] text-xs font-semibold uppercase tracking-[0.2em]">
-              À propos
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-4 leading-tight">
-              Ingénieur en formation,{" "}
-              <span className="gradient-text-warm">développeur en action</span>
-            </h2>
-            <p className="text-gray-400 mt-6 text-lg leading-relaxed">
-              Je combine une formation académique exigeante à l'ENSPD et une pratique
-              terrain orientée résultats. Chaque projet est une occasion de livrer de la
-              valeur concrète.
-            </p>
-          </motion.div>
-        </div>
+        <h2 className="text-[#D4F23C] text-sm font-medium mb-8">
+          {t.kicker} — {t.title1} {t.title2}
+        </h2>
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-20%" }}
+          transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+          className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1.05] text-[#F2F2EC] max-w-5xl"
+        >
+          {t.intro}
+        </motion.p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map((service, i) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group glass-card p-7 hover:border-[#ff6b00]/20"
+        <ul className="mt-20 border-t border-white/10">
+          {services.map((service) => (
+            <li
+              key={service.title.en}
+              className="group grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_1.2fr] gap-x-6 gap-y-2 items-baseline py-8 border-b border-white/10"
             >
-              <div className="flex items-center justify-between mb-8">
-                <div className="w-12 h-12 rounded-xl bg-[#ff6b00]/10 flex items-center justify-center">
-                  <service.icon className="w-6 h-6 text-[#ff6b00]" />
-                </div>
-                <div className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-[#ff6b00] transition-colors duration-300">
-                  <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
-                </div>
-              </div>
-
-              <h3 className="font-display text-lg font-bold text-white mb-3">
-                {service.title}
+              <service.icon className="w-6 h-6 text-gray-500 group-hover:text-[#D4F23C] transition-colors duration-300 self-center" />
+              <h3 className="font-display text-2xl sm:text-3xl text-[#F2F2EC]/60 group-hover:text-[#F2F2EC] transition-colors duration-300">
+                {tx(service.title, lang)}
               </h3>
-
-              <p className="text-sm text-gray-400 leading-relaxed">
-                {service.description}
+              <p className="col-start-2 md:col-start-3 text-gray-500 group-hover:text-gray-300 leading-relaxed transition-colors duration-300">
+                {tx(service.description, lang)}
               </p>
-            </motion.div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

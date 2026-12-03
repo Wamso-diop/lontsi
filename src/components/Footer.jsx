@@ -74,7 +74,7 @@ const Footer = () => {
 
         <div className="flex items-center justify-between gap-4 mt-16 pt-6 border-t border-white/10">
           <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} Boris Lontsie. {t.rights}
+            &copy; {new Date().getFullYear()} Lontsie Yemagou Boris. {t.rights}
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

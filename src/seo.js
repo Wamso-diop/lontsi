@@ -88,9 +88,9 @@ export const getSeo = (path) => {
   if (path === "/") {
     return {
       path,
-      title: "Boris Lontsie | Développeur Full-Stack à Douala, Cameroun — Python, Django, React",
+      title: "Lontsie Yemagou Boris (Boris Lontsie) | Développeur Full-Stack à Douala, Cameroun",
       description:
-        "Boris Lontsie, développeur web Full-Stack à Douala (Cameroun). Je crée des sites, applications web, API et SaaS performants avec Python, Django, FastAPI et React. Disponible pour vos projets.",
+        "Lontsie Yemagou Boris (Boris Lontsie), développeur web Full-Stack à Douala, Cameroun. Je crée des sites, applications web, API et SaaS performants avec Python, Django, FastAPI et React. Disponible pour vos projets.",
       image: OG_IMAGE,
       type: "profile",
       jsonLd: [

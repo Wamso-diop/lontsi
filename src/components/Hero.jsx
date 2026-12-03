@@ -8,7 +8,7 @@ import { useLang } from "../i18n";
 const T = {
   fr: {
     title: <>Développeur <span className="whitespace-nowrap">Full-Stack</span> à Douala, Cameroun</>,
-    intro: <>Je suis <strong className="text-white">Boris Lontsie</strong>, développeur Full-Stack spécialisé en <strong className="text-[#F2F2EC] font-medium">Python, Django, FastAPI</strong> et{" "}<strong className="text-[#F2F2EC] font-medium">React</strong>. Je conçois des applications web performantes, sécurisées et prêtes pour la production.</>,
+    intro: <>Je suis <strong className="text-white">Boris Lontsie Yemagou</strong>, développeur Full-Stack spécialisé en <strong className="text-[#F2F2EC] font-medium">Python, Django, FastAPI</strong> et{" "}<strong className="text-[#F2F2EC] font-medium">React</strong>. Je conçois des applications web performantes, sécurisées et prêtes pour la production.</>,
     location: "Douala, Cameroun", available: "Disponible", projects: "Voir mes projets", cv: "Télécharger CV",
     stats: ["Ans d'expérience", "Projets livrés", "Satisfaction client"], delivered: "Projets livrés",
     quote: "\"Un travail exceptionnel ! Des idées précieuses qui ont amélioré l'expérience utilisateur.\"", role: "Ingénieure ML",
@@ -17,7 +17,7 @@ const T = {
   },
   en: {
     title: <><span className="whitespace-nowrap">Full-Stack</span> developer in Douala, Cameroon</>,
-    intro: <>I'm <strong className="text-white">Boris Lontsie</strong>, a Full-Stack developer specialised in <strong className="text-[#F2F2EC] font-medium">Python, Django, FastAPI</strong> and{" "}<strong className="text-[#F2F2EC] font-medium">React</strong>. I build web applications that are fast, secure and production-ready.</>,
+    intro: <>I'm <strong className="text-white">Boris Lontsie Yemagou</strong>, a Full-Stack developer specialised in <strong className="text-[#F2F2EC] font-medium">Python, Django, FastAPI</strong> and{" "}<strong className="text-[#F2F2EC] font-medium">React</strong>. I build web applications that are fast, secure and production-ready.</>,
     location: "Douala, Cameroon", available: "Available", projects: "See my projects", cv: "Download CV",
     stats: ["Years of experience", "Projects delivered", "Client satisfaction"], delivered: "Projects delivered",
     quote: "\"Exceptional work! Valuable ideas that improved the user experience.\"", role: "ML Engineer",
@@ -26,7 +26,7 @@ const T = {
   },
   de: {
     title: <><span className="whitespace-nowrap">Full-Stack-Entwickler</span> in Douala, Kamerun</>,
-    intro: <>Ich bin <strong className="text-white">Boris Lontsie</strong>, Full-Stack-Entwickler mit Schwerpunkt auf <strong className="text-[#F2F2EC] font-medium">Python, Django, FastAPI</strong> und{" "}<strong className="text-[#F2F2EC] font-medium">React</strong>. Ich entwickle schnelle, sichere und produktionsreife Webanwendungen.</>,
+    intro: <>Ich bin <strong className="text-white">Boris Lontsie Yemagou</strong>, Full-Stack-Entwickler mit Schwerpunkt auf <strong className="text-[#F2F2EC] font-medium">Python, Django, FastAPI</strong> und{" "}<strong className="text-[#F2F2EC] font-medium">React</strong>. Ich entwickle schnelle, sichere und produktionsreife Webanwendungen.</>,
     location: "Douala, Kamerun", available: "Verfügbar", projects: "Meine Projekte", cv: "Lebenslauf herunterladen",
     stats: ["Jahre Erfahrung", "Gelieferte Projekte", "Kundenzufriedenheit"], delivered: "Gelieferte Projekte",
     quote: "\"Hervorragende Arbeit! Wertvolle Ideen, die das Nutzererlebnis verbessert haben.\"", role: "ML-Ingenieurin",

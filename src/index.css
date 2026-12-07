@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /* Palette ZenStocks : encre, lime, olive, papier */
 @theme {
@@ -12,7 +13,27 @@
   --color-plasma: #D4F23C;
   --color-ion: #E8F5A8;
   --color-frost: #F7F8F3;
+  /* Couleurs qui changent avec le thème (voir [data-theme="light"] plus bas). */
+  --color-ink: #F2F2EC;     /* texte principal */
+  --color-accent: #D4F23C;  /* texte et traits en couleur d'accent */
+  --color-line: #FFFFFF;    /* bordures et voiles légers (utilisés avec opacité) */
 }
+
+/* Thème clair : gris-olive éclairé, pas blanc. Le lime reste sur les boutons ; en texte, il passe
+   en olive foncé pour rester lisible. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-void: #E2E3DA;
+  --color-hull: #D5D7CB;
+  --color-ink: #151611;
+  --color-accent: #536300;
+  --color-line: #151611;
+  --color-gray-300: #34362E;
+  --color-gray-400: #4A4C42;
+  --color-gray-500: #5F6256;
+  --color-gray-600: #7A7D70;
+}
+:root[data-theme="light"] body::after { opacity: 0.035; }
 
 html {
   scroll-behavior: smooth;
@@ -42,7 +63,7 @@ body::after {
 
 ::selection {
   background: rgba(212, 242, 60, 0.35);
-  color: #F2F2EC;
+  color: var(--color-ink);
 }
 
 ::-webkit-scrollbar {
@@ -119,7 +140,7 @@ body::after {
 
 input:focus, textarea:focus {
   outline: none;
-  border-color: #D4F23C !important;
+  border-color: var(--color-accent) !important;
   /* Lueur sous la ligne : le champ actif s'allume comme l'étape active du parcours. */
   box-shadow: 0 8px 16px -12px rgba(212, 242, 60, 0.9);
 }

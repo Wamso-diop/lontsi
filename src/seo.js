@@ -33,7 +33,7 @@ const person = {
   address: { "@type": "PostalAddress", addressLocality: "Douala", addressRegion: "Littoral", addressCountry: "CM" },
   nationality: { "@type": "Country", name: "Cameroun" },
   alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "École Nationale Polytechnique de Douala (ENSPD)" },
+    { "@type": "CollegeOrUniversity", name: "École Nationale Supérieure Polytechnique de Douala", alternateName: "ENSPD" },
     { "@type": "CollegeOrUniversity", name: "Université de Yaoundé 1" },
   ],
   worksFor: { "@type": "Organization", name: "Soluty Agency" },
@@ -73,7 +73,8 @@ const website = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
-  name: `${NAME} — Développeur Full-Stack`,
+  name: NAME,
+  alternateName: ["Lontsie Yemagou Boris", "Boris Lontsie — Développeur Full-Stack"],
   inLanguage: "fr",
   publisher: { "@id": `${SITE_URL}/#person` },
 };

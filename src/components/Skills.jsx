@@ -46,13 +46,12 @@ const Skills = () => {
   const t = T[lang];
 
   return (
-    <section id="skills" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
+    <section id="skills" className="relative py-16 sm:py-24 lg:py-32 bg-void">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-[#D4F23C] text-sm font-medium mb-16">
-          {t.kicker} — {t.title1} {t.title2}
-        </h2>
+        <p className="text-accent text-sm font-medium mb-5">{t.kicker}</p>
+        <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] text-ink max-w-4xl mb-16">{t.title1} {t.title2}</h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-16 gap-y-14">
           {skillCategories.map((category, catIdx) => (
@@ -62,23 +61,23 @@ const Skills = () => {
                 {category.skills.map((skill, skillIdx) => (
                   <li key={skillIdx} className="group relative py-3.5 sm:py-5">
                     <div className="flex items-baseline justify-between gap-4">
-                      <span className="flex items-center gap-3 font-display text-2xl text-[#F2F2EC]/60 group-hover:text-[#F2F2EC] transition-colors duration-300">
-                        <skill.icon className="w-5 h-5 text-gray-500 group-hover:text-[#D4F23C] transition-colors duration-300" />
+                      <span className="flex items-center gap-3 font-display text-2xl text-ink/60 group-hover:text-ink transition-colors duration-300">
+                        <skill.icon className="w-5 h-5 text-gray-500 group-hover:text-accent transition-colors duration-300" />
                         {tx(skill.name, lang)}
                       </span>
-                      <span className="font-display text-3xl tabular-nums text-[#F2F2EC]">
+                      <span className="font-display text-3xl tabular-nums text-ink">
                         {skill.level}
                         <span className="text-base text-gray-500">%</span>
                       </span>
                     </div>
                     {/* Ligne de base + remplissage lime proportionnel au niveau. */}
-                    <div className="absolute left-0 right-0 bottom-0 h-px bg-white/10">
+                    <div className="absolute left-0 right-0 bottom-0 h-px bg-line/10">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}
                         viewport={{ once: true }}
                         transition={{ duration: 1.2, delay: catIdx * 0.15 + skillIdx * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
-                        className="h-px bg-[#D4F23C] shadow-[0_0_10px_rgba(212,242,60,0.8)]"
+                        className="h-px bg-accent shadow-[0_0_10px_rgba(212,242,60,0.8)]"
                       />
                     </div>
                   </li>

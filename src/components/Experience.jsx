@@ -69,7 +69,7 @@ const experiences = [
 const education = [
   {
     degree: { fr: "Diplôme d'Ingénieur en Génie Logiciel", en: "Software Engineering Degree (Diplôme d'Ingénieur)", de: "Ingenieurdiplom in Softwaretechnik" },
-    school: "École Nationale Polytechnique de Douala",
+    school: "École Nationale Supérieure Polytechnique de Douala",
     year: 2027,
     period: { fr: "2027 (prévu)", en: "2027 (expected)", de: "2027 (voraussichtlich)" },
     location: { fr: "Douala, Cameroun", en: "Douala, Cameroon", de: "Douala, Kamerun" },
@@ -107,13 +107,13 @@ const Experience = () => {
   const current = timeline[active];
 
   return (
-    <section id="experiences" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
+    <section id="experiences" className="relative py-16 sm:py-24 lg:py-32 bg-void">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20">
         {/* Grande année fixe : elle suit l'étape lue à droite. */}
         <div className="lg:sticky lg:top-32 self-start">
-          <h2 className="text-[#D4F23C] text-sm font-medium mb-6">
+          <h2 className="text-accent text-sm font-medium mb-6">
             {t.kicker} — {t.experience} & {t.education}
           </h2>
           <div className="hidden lg:block relative h-[15rem] overflow-hidden" aria-hidden="true">
@@ -124,7 +124,7 @@ const Experience = () => {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: "-100%", opacity: 0 }}
                 transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-                className="font-display text-[13rem] leading-none text-[#F2F2EC] tabular-nums"
+                className="font-display text-[13rem] leading-none text-ink tabular-nums"
               >
                 {current.year}
               </motion.div>
@@ -149,24 +149,24 @@ const Experience = () => {
                 {/* Segment de frise : il s'allume en lime jusqu'à l'étape active. */}
                 <span
                   className={`absolute left-[5px] top-2 bottom-0 w-px transition-colors duration-500 ${
-                    reached && i < timeline.length - 1 ? "bg-[#D4F23C]/70" : "bg-white/10"
+                    reached && i < timeline.length - 1 ? "bg-accent/70" : "bg-line/10"
                   }`}
                 />
                 <span
                   className={`absolute left-0 top-1.5 w-[11px] h-[11px] rounded-full border transition-all duration-500 ${
                     isActive
-                      ? "bg-[#D4F23C] border-[#D4F23C] shadow-[0_0_16px_rgba(212,242,60,0.7)]"
+                      ? "bg-accent border-accent shadow-[0_0_16px_rgba(212,242,60,0.7)]"
                       : reached
-                        ? "bg-[#D4F23C]/60 border-[#D4F23C]/60"
-                        : "bg-[#0A0A0A] border-white/30"
+                        ? "bg-accent/60 border-accent/60"
+                        : "bg-void border-line/30"
                   }`}
                 />
 
                 <p className="flex flex-wrap items-center gap-2 text-sm text-gray-400">
-                  <span className="lg:hidden font-display text-[#F2F2EC]">{item.year}</span>
+                  <span className="lg:hidden font-display text-ink">{item.year}</span>
                   {tx(item.period, lang)}
                   {isNow && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#D4F23C] text-[#0A0A0A] text-xs font-semibold">
+                    <span className="px-2 py-0.5 rounded-full bg-plasma text-[#0A0A0A] text-xs font-semibold">
                       {t.now}
                     </span>
                   )}
@@ -174,7 +174,7 @@ const Experience = () => {
 
                 <h3
                   className={`font-display text-3xl sm:text-4xl leading-[1.05] mt-2 transition-colors duration-500 ${
-                    isActive ? "text-[#F2F2EC]" : "text-[#F2F2EC]/35"
+                    isActive ? "text-ink" : "text-ink/35"
                   }`}
                 >
                   {tx(item.title, lang)}
@@ -190,7 +190,7 @@ const Experience = () => {
                 >
                   {item.description.map((d, idx) => (
                     <li key={idx} className="flex gap-2">
-                      <span className="mt-2 w-1 h-1 rounded-full bg-[#D4F23C] shrink-0" />
+                      <span className="mt-2 w-1 h-1 rounded-full bg-accent shrink-0" />
                       {tx(d, lang)}
                     </li>
                   ))}
@@ -199,7 +199,7 @@ const Experience = () => {
                 {item.tech && (
                   <div className="flex flex-wrap gap-2 mt-4">
                     {item.tech.map((tech) => (
-                      <span key={tech} className="px-2.5 py-1 rounded-full border border-white/10 text-xs text-gray-400">
+                      <span key={tech} className="px-2.5 py-1 rounded-full border border-line/10 text-xs text-gray-400">
                         {tech}
                       </span>
                     ))}

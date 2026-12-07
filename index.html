@@ -9,6 +9,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      try { if (localStorage.getItem("theme") === "light") { document.documentElement.dataset.theme = "light"; document.querySelector('meta[name="theme-color"]').content = "#E2E3DA"; } } catch (e) {}
+    </script>
 
     <!-- Remplacé au build par les balises propres à chaque page (scripts/prerender.mjs). -->
     <!--seo:start-->

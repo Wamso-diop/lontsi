@@ -49,14 +49,6 @@ const testimonials = [
   stars: 5,
   image: "/temoignages/im5.jpeg",
 },
-{
-  name: "Clarisse Mbarga",
-  role: "UX/UI Designer",
-  company: "Creative Studio",
-  text: { fr: "Travailler avec Boris a été un véritable plaisir. Il transforme les maquettes en interfaces fluides et performantes, tout en restant attentif aux détails qui améliorent réellement l'expérience utilisateur.", en: "Working with Boris was a real pleasure. He turns mockups into smooth, fast interfaces while staying attentive to the details that genuinely improve the user experience.", de: "Die Arbeit mit Boris war eine echte Freude. Er verwandelt Entwürfe in flüssige, performante Oberflächen und achtet dabei auf die Details, die das Nutzererlebnis wirklich verbessern." },
-  stars: 5,
-  image: "/temoignages/im6.jpg",
-},
 ];
 
 const Testimonials = () => {
@@ -66,29 +58,28 @@ const Testimonials = () => {
   const current = testimonials[active];
 
   return (
-    <section className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
+    <section className="relative py-16 sm:py-24 lg:py-32 bg-void">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-[#D4F23C] text-sm font-medium mb-4">
-          {t.kicker} — {t.title1} {t.title2}
-        </h2>
+        <p className="text-accent text-sm font-medium mb-5">{t.kicker}</p>
+        <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] text-ink max-w-4xl mb-6">{t.title1} {t.title2}</h2>
         <p className="text-gray-400 max-w-xl mb-14">{t.intro}</p>
 
         <div className="grid grid-cols-1 lg:grid-cols-[18rem_1fr] gap-12 lg:gap-20">
           {/* Liste des personnes : celle choisie s'allume, comme l'étape active du parcours. */}
-          <ul className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible -mx-6 px-6 lg:mx-0 lg:px-0 lg:border-l lg:border-white/10">
+          <ul className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible -mx-6 px-6 lg:mx-0 lg:px-0 lg:border-l lg:border-line/10">
             {testimonials.map((item, i) => (
               <li key={item.name} className="shrink-0">
                 <button
                   onClick={() => setActive(i)}
                   aria-pressed={i === active}
                   className={`relative w-full text-left px-4 lg:pl-6 py-3 rounded-lg lg:rounded-none transition-colors duration-300 ${
-                    i === active ? "text-[#F2F2EC] bg-white/5 lg:bg-transparent" : "text-gray-500 hover:text-gray-300"
+                    i === active ? "text-ink bg-line/5 lg:bg-transparent" : "text-gray-500 hover:text-gray-300"
                   }`}
                 >
                   {i === active && (
-                    <span className="hidden lg:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-[9px] h-[9px] rounded-full bg-[#D4F23C] shadow-[0_0_16px_rgba(212,242,60,0.7)]" />
+                    <span className="hidden lg:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-[9px] h-[9px] rounded-full bg-accent shadow-[0_0_16px_rgba(212,242,60,0.7)]" />
                   )}
                   <span className="block font-medium whitespace-nowrap">{item.name}</span>
                   <span className="hidden lg:block text-xs text-gray-500">{item.company}</span>
@@ -106,15 +97,15 @@ const Testimonials = () => {
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               >
-                <blockquote className="font-display text-2xl sm:text-4xl leading-[1.15] text-[#F2F2EC]">
-                  <span className="text-[#D4F23C]">“</span>
+                <blockquote className="font-display text-2xl sm:text-4xl leading-[1.15] text-ink">
+                  <span className="text-accent">“</span>
                   {tx(current.text, lang)}
-                  <span className="text-[#D4F23C]">”</span>
+                  <span className="text-accent">”</span>
                 </blockquote>
                 <figcaption className="flex items-center gap-4 mt-10">
-                  <img loading="lazy" decoding="async" src={current.image} alt={current.name} className="w-14 h-14 rounded-full object-cover border border-white/10" />
+                  <img loading="lazy" decoding="async" src={current.image} alt={current.name} className="w-14 h-14 rounded-full object-cover border border-line/10" />
                   <div>
-                    <p className="text-[#F2F2EC] font-medium">{current.name}</p>
+                    <p className="text-ink font-medium">{current.name}</p>
                     <p className="text-sm text-gray-400">
                       {tx(current.role, lang)} · {current.company}
                     </p>

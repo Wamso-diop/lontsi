@@ -64,13 +64,13 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A] overflow-hidden">
+    <section id="contact" className="relative py-16 sm:py-24 lg:py-32 bg-void overflow-hidden">
       <div className="absolute top-0 left-0 right-0 section-divider" />
       {/* Halo lime au ras du sol, comme une lumière derrière l'horizon. */}
-      <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[900px] h-[300px] bg-[#D4F23C]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[900px] h-[300px] bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
-        <h2 className="text-[#D4F23C] text-sm font-medium mb-6">
+        <h2 className="text-accent text-sm font-medium mb-6">
           {t.kicker} — {t.discuss}
         </h2>
         <motion.p
@@ -78,7 +78,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-20%" }}
           transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-          className="font-display text-6xl sm:text-8xl lg:text-[9rem] leading-[0.9] text-[#F2F2EC]"
+          className="font-display text-6xl sm:text-8xl lg:text-[9rem] leading-[0.9] text-ink"
         >
           {t.title1} {t.title2}
         </motion.p>
@@ -86,18 +86,18 @@ const Contact = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-16 lg:gap-24 mt-20">
           <div>
-            <ul className="border-t border-white/10">
+            <ul className="border-t border-line/10">
               {contactInfo.map((info) => (
-                <li key={info.href ?? "location"} className="flex items-center gap-4 py-5 border-b border-white/10">
-                  <info.icon className="w-5 h-5 text-[#D4F23C] shrink-0" />
+                <li key={info.href ?? "location"} className="flex items-center gap-4 py-5 border-b border-line/10">
+                  <info.icon className="w-5 h-5 text-accent shrink-0" />
                   <div>
                     <p className="text-sm text-gray-500">{tx(info.label, lang)}</p>
                     {info.href ? (
-                      <a href={info.href} target="_blank" rel="noopener noreferrer" className="text-xl text-[#F2F2EC] hover:text-[#D4F23C] transition-colors">
+                      <a href={info.href} target="_blank" rel="noopener noreferrer" className="text-xl text-ink hover:text-accent transition-colors">
                         {tx(info.value, lang)}
                       </a>
                     ) : (
-                      <p className="text-xl text-[#F2F2EC]">{tx(info.value, lang)}</p>
+                      <p className="text-xl text-ink">{tx(info.value, lang)}</p>
                     )}
                   </div>
                 </li>
@@ -112,7 +112,7 @@ const Contact = () => {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-[#D4F23C] hover:border-[#D4F23C] transition-all duration-300"
+                  className="w-11 h-11 rounded-full border border-line/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-plasma hover:border-accent transition-all duration-300"
                   aria-label={s.label}
                 >
                   <s.icon size={16} />
@@ -123,7 +123,7 @@ const Contact = () => {
             <a
               href="/LontsieBoris.pdf"
               download="CV_LONTSIE_YEMAGOU_BORIS.pdf"
-              className="inline-flex items-center gap-3 mt-10 text-[#F2F2EC] border-b border-[#D4F23C] pb-1 hover:text-[#D4F23C] transition-colors"
+              className="inline-flex items-center gap-3 mt-10 text-ink border-b border-accent pb-1 hover:text-accent transition-colors"
             >
               <Download className="w-4 h-4" />
               {t.cv}
@@ -134,25 +134,25 @@ const Contact = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
               <label className="block">
                 <span className="text-sm text-gray-400">{t.name}</span>
-                <input type="text" name="from_name" required className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors" placeholder={t.namePh} />
+                <input type="text" name="from_name" required className="w-full bg-transparent border-0 border-b border-line/15 px-0 py-3 text-lg text-ink placeholder-gray-600 focus:border-accent transition-colors" placeholder={t.namePh} />
               </label>
               <label className="block">
                 <span className="text-sm text-gray-400">Email</span>
-                <input type="email" name="from_email" required className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors" placeholder={t.emailPh} />
+                <input type="email" name="from_email" required className="w-full bg-transparent border-0 border-b border-line/15 px-0 py-3 text-lg text-ink placeholder-gray-600 focus:border-accent transition-colors" placeholder={t.emailPh} />
               </label>
             </div>
             <label className="block">
               <span className="text-sm text-gray-400">{t.subject}</span>
-              <input type="text" name="subject" className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors" placeholder={t.subjectPh} />
+              <input type="text" name="subject" className="w-full bg-transparent border-0 border-b border-line/15 px-0 py-3 text-lg text-ink placeholder-gray-600 focus:border-accent transition-colors" placeholder={t.subjectPh} />
             </label>
             <label className="block">
               <span className="text-sm text-gray-400">{t.message}</span>
-              <textarea name="message" rows="4" required className="w-full bg-transparent border-0 border-b border-white/15 px-0 py-3 text-lg text-[#F2F2EC] placeholder-gray-600 focus:border-[#D4F23C] transition-colors resize-none" placeholder={t.messagePh} />
+              <textarea name="message" rows="4" required className="w-full bg-transparent border-0 border-b border-line/15 px-0 py-3 text-lg text-ink placeholder-gray-600 focus:border-accent transition-colors resize-none" placeholder={t.messagePh} />
             </label>
 
             <button
               type="submit"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#D4F23C] text-[#0A0A0A] font-semibold hover:bg-[#C2E02A] hover:shadow-[0_0_40px_rgba(212,242,60,0.4)] transition-all duration-300"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-plasma text-[#0A0A0A] font-semibold hover:bg-[#C2E02A] hover:shadow-[0_0_40px_rgba(212,242,60,0.4)] transition-all duration-300"
             >
               <Send className="w-4 h-4" />
               {t.send}

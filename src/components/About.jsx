@@ -3,9 +3,9 @@ import { Code2, Layers, GraduationCap, Rocket } from "lucide-react";
 import { tx, useLang } from "../i18n";
 
 const T = {
-  fr: { kicker: "À propos", title1: "Ingénieur en formation,", title2: "développeur en action", intro: "Je combine une formation académique exigeante à l'ENSPD et une pratique terrain orientée résultats. Chaque projet est une occasion de livrer de la valeur concrète." },
-  en: { kicker: "About", title1: "Engineer in training,", title2: "developer in action", intro: "I combine demanding academic training at ENSPD with hands-on, results-driven practice. Every project is a chance to deliver real value." },
-  de: { kicker: "Über mich", title1: "Ingenieur in Ausbildung,", title2: "Entwickler in Aktion", intro: "Ich verbinde ein anspruchsvolles Studium an der ENSPD mit ergebnisorientierter Praxis. Jedes Projekt ist eine Gelegenheit, echten Mehrwert zu liefern." },
+  fr: { kicker: "À propos", title1: "Ingénieur en formation,", title2: "développeur en action", intro: "Je combine une formation académique exigeante à l'École Nationale Supérieure Polytechnique de Douala et une pratique terrain orientée résultats. Chaque projet est une occasion de livrer de la valeur concrète." },
+  en: { kicker: "About", title1: "Engineer in training,", title2: "developer in action", intro: "I combine demanding academic training at the École Nationale Supérieure Polytechnique de Douala with hands-on, results-driven practice. Every project is a chance to deliver real value." },
+  de: { kicker: "Über mich", title1: "Ingenieur in Ausbildung,", title2: "Entwickler in Aktion", intro: "Ich verbinde ein anspruchsvolles Studium an der École Nationale Supérieure Polytechnique de Douala mit ergebnisorientierter Praxis. Jedes Projekt ist eine Gelegenheit, echten Mehrwert zu liefern." },
 };
 
 const services = [
@@ -31,9 +31,9 @@ const services = [
     icon: GraduationCap,
     title: { fr: "Ingénierie Logicielle", en: "Software Engineering", de: "Softwaretechnik" },
     description: {
-      fr: "Formation en Génie Logiciel (GL4) à l'ENSPD. Bases solides en algorithmique, architecture logicielle et ingénierie des systèmes.",
-      en: "Software Engineering studies (GL4) at ENSPD. Strong foundations in algorithms, software architecture and systems engineering.",
-      de: "Studium der Softwaretechnik (GL4) an der ENSPD. Solide Grundlagen in Algorithmik, Softwarearchitektur und Systems Engineering.",
+      fr: "Formation en Génie Logiciel (GL4) à l'École Nationale Supérieure Polytechnique de Douala. Bases solides en algorithmique, architecture logicielle et ingénierie des systèmes.",
+      en: "Software Engineering studies (GL4) at the École Nationale Supérieure Polytechnique de Douala. Strong foundations in algorithms, software architecture and systems engineering.",
+      de: "Studium der Softwaretechnik (GL4) an der École Nationale Supérieure Polytechnique de Douala. Solide Grundlagen in Algorithmik, Softwarearchitektur und Systems Engineering.",
     },
   },
   {
@@ -52,11 +52,11 @@ const About = () => {
   const t = T[lang];
 
   return (
-    <section id="about" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
+    <section id="about" className="relative py-16 sm:py-24 lg:py-32 bg-void">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-[#D4F23C] text-sm font-medium mb-8">
+        <h2 className="text-accent text-sm font-medium mb-8">
           {t.kicker} — {t.title1} {t.title2}
         </h2>
         <motion.p
@@ -64,19 +64,19 @@ const About = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-20%" }}
           transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-          className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1.05] text-[#F2F2EC] max-w-5xl"
+          className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1.05] text-ink max-w-5xl"
         >
           {t.intro}
         </motion.p>
 
-        <ul className="mt-20 border-t border-white/10">
+        <ul className="mt-20 border-t border-line/10">
           {services.map((service) => (
             <li
               key={service.title.en}
-              className="group grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_1.2fr] gap-x-6 gap-y-2 items-baseline py-8 border-b border-white/10"
+              className="group grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_1.2fr] gap-x-6 gap-y-2 items-baseline py-8 border-b border-line/10"
             >
-              <service.icon className="w-6 h-6 text-gray-500 group-hover:text-[#D4F23C] transition-colors duration-300 self-center" />
-              <h3 className="font-display text-2xl sm:text-3xl text-[#F2F2EC]/60 group-hover:text-[#F2F2EC] transition-colors duration-300">
+              <service.icon className="w-6 h-6 text-gray-500 group-hover:text-accent transition-colors duration-300 self-center" />
+              <h3 className="font-display text-2xl sm:text-3xl text-ink/60 group-hover:text-ink transition-colors duration-300">
                 {tx(service.title, lang)}
               </h3>
               <p className="col-start-2 md:col-start-3 text-gray-500 group-hover:text-gray-300 leading-relaxed transition-colors duration-300">

@@ -71,26 +71,25 @@ const Certifications = () => {
   const t = T[lang];
 
   return (
-    <section id="certifications" className="relative py-16 sm:py-24 lg:py-32 bg-[#0A0A0A]">
+    <section id="certifications" className="relative py-16 sm:py-24 lg:py-32 bg-void">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-[#D4F23C] text-sm font-medium mb-12">
-          {t.kicker} — {t.title1} {t.title2}
-        </h2>
+        <p className="text-accent text-sm font-medium mb-5">{t.kicker}</p>
+        <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] text-ink max-w-4xl mb-12">{t.title1} {t.title2}</h2>
 
-        <ul className="border-t border-white/10">
+        <ul className="border-t border-line/10">
           {certifications.map((cert, i) => (
             <li
               key={i}
-              className="group grid grid-cols-[1fr_5.5rem] md:grid-cols-[1fr_14rem] gap-5 md:gap-12 items-start md:items-center py-8 md:py-10 border-b border-white/10"
+              className="group grid grid-cols-[1fr_5.5rem] md:grid-cols-[1fr_14rem] gap-5 md:gap-12 items-start md:items-center py-8 md:py-10 border-b border-line/10"
             >
               <div>
                 <p className="flex items-center gap-2 text-sm text-gray-400">
-                  <cert.icon className="w-4 h-4 text-[#D4F23C]" />
+                  <cert.icon className="w-4 h-4 text-accent" />
                   {cert.provider}
                 </p>
-                <h3 className="font-display text-2xl sm:text-4xl leading-[1.05] mt-2 text-[#F2F2EC]/60 group-hover:text-[#F2F2EC] transition-colors duration-300">
+                <h3 className="font-display text-2xl sm:text-4xl leading-[1.05] mt-2 text-ink/60 group-hover:text-ink transition-colors duration-300">
                   {tx(cert.title, lang)}
                 </h3>
                 <p className="mt-3 max-w-2xl text-gray-500 group-hover:text-gray-300 leading-relaxed transition-colors duration-300">
@@ -101,13 +100,13 @@ const Certifications = () => {
                     href={cert.verify}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 mt-4 text-sm text-[#F2F2EC] border-b border-[#D4F23C] pb-0.5 hover:text-[#D4F23C] transition-colors"
+                    className="inline-flex items-center gap-1.5 mt-4 text-sm text-ink border-b border-accent pb-0.5 hover:text-accent transition-colors"
                   >
                     {t.verify} <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-line/10">
                 <img loading="lazy" decoding="async"
                   src={cert.image}
                   alt={tx(cert.title, lang)}

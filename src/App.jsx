@@ -14,7 +14,6 @@ import Footer from './components/Footer';
 import BlogPage from './components/BlogPage';
 import ArticlePage from './components/ArticlePage';
 import WhatsAppButton from './components/WhatsAppButton';
-import LangDock from './components/LangDock';
 import { getSeo, SITE_URL } from './seo';
 
 const Home = () => (
@@ -61,7 +60,7 @@ function App() {
     <>
       <ScrollManager />
       <SeoManager />
-      <div className="bg-[#0A0A0A] text-white min-h-screen">
+      <div className="bg-void text-ink min-h-screen">
         <Header />
         <main>
           <Routes>
@@ -72,7 +71,6 @@ function App() {
         </main>
         <Footer />
         <WhatsAppButton />
-        <LangDock />
       </div>
     </>
   );

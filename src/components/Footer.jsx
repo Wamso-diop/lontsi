@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 import { useLang } from "../i18n";
 
 const T = {
-  fr: { bio: "Développeur Full-Stack & étudiant en Génie Logiciel à l'ENSPD. Passionné par la création de solutions digitales performantes.", nav: "Navigation", social: "Réseaux sociaux", available: "Disponible pour freelance & opportunités", rights: "Tous droits réservés.", top: "Retour en haut" },
-  en: { bio: "Full-Stack Developer & Software Engineering student at ENSPD. Passionate about building high-performing digital solutions.", nav: "Navigation", social: "Social media", available: "Available for freelance work & opportunities", rights: "All rights reserved.", top: "Back to top" },
-  de: { bio: "Full-Stack-Entwickler & Student der Softwaretechnik an der ENSPD. Leidenschaftlich bei der Entwicklung leistungsstarker digitaler Lösungen.", nav: "Navigation", social: "Soziale Netzwerke", available: "Verfügbar für Freelance-Aufträge & Angebote", rights: "Alle Rechte vorbehalten.", top: "Nach oben" },
+  fr: { bio: "Développeur Full-Stack & étudiant en Génie Logiciel à l'École Nationale Supérieure Polytechnique de Douala. Passionné par la création de solutions digitales performantes.", nav: "Navigation", social: "Réseaux sociaux", available: "Disponible pour freelance & opportunités", rights: "Tous droits réservés.", top: "Retour en haut" },
+  en: { bio: "Full-Stack Developer & Software Engineering student at the École Nationale Supérieure Polytechnique de Douala. Passionate about building high-performing digital solutions.", nav: "Navigation", social: "Social media", available: "Available for freelance work & opportunities", rights: "All rights reserved.", top: "Back to top" },
+  de: { bio: "Full-Stack-Entwickler & Student der Softwaretechnik an der École Nationale Supérieure Polytechnique de Douala. Leidenschaftlich bei der Entwicklung leistungsstarker digitaler Lösungen.", nav: "Navigation", social: "Soziale Netzwerke", available: "Verfügbar für Freelance-Aufträge & Angebote", rights: "Alle Rechte vorbehalten.", top: "Nach oben" },
 };
 
 const footerLinks = [
@@ -30,7 +30,7 @@ const Footer = () => {
   const t = T[lang];
 
   return (
-    <footer className="relative bg-[#0A0A0A] border-t border-white/10 overflow-hidden">
+    <footer className="relative bg-void border-t border-line/10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 pt-16">
         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr] gap-12">
           <p className="text-gray-400 leading-relaxed max-w-xs">{t.bio}</p>
@@ -40,11 +40,11 @@ const Footer = () => {
               {footerLinks.map((link) => (
                 <li key={link.href}>
                   {link.isRoute ? (
-                    <Link to={link.href} className="text-gray-400 hover:text-[#D4F23C] transition-colors">
+                    <Link to={link.href} className="text-gray-400 hover:text-accent transition-colors">
                       {link.label[lang]}
                     </Link>
                   ) : (
-                    <a href={link.href} className="text-gray-400 hover:text-[#D4F23C] transition-colors">
+                    <a href={link.href} className="text-gray-400 hover:text-accent transition-colors">
                       {link.label[lang]}
                     </a>
                   )}
@@ -61,7 +61,7 @@ const Footer = () => {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-[#D4F23C] hover:border-[#D4F23C] transition-all duration-300"
+                  className="w-10 h-10 rounded-full border border-line/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-plasma hover:border-accent transition-all duration-300"
                   aria-label={s.label}
                 >
                   <s.icon size={15} />
@@ -72,13 +72,13 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4 mt-16 pt-6 border-t border-white/10">
+        <div className="flex items-center justify-between gap-4 mt-16 pt-6 border-t border-line/10">
           <p className="text-sm text-gray-500">
             &copy; {new Date().getFullYear()} Lontsie Yemagou Boris. {t.rights}
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-[#D4F23C] hover:border-[#D4F23C] transition-all"
+            className="w-10 h-10 rounded-full border border-line/10 flex items-center justify-center text-gray-400 hover:text-[#0A0A0A] hover:bg-plasma hover:border-accent transition-all"
             aria-label={t.top}
           >
             <ArrowUp className="w-4 h-4" />
@@ -87,7 +87,7 @@ const Footer = () => {
       </div>
 
       {/* Signature géante, coupée par le bas de page comme un nom gravé. */}
-      <p aria-hidden="true" className="font-display text-[22vw] leading-[0.8] text-center text-[#F2F2EC]/[0.06] whitespace-nowrap select-none mt-8 -mb-[3vw]">
+      <p aria-hidden="true" className="font-display text-[22vw] leading-[0.8] text-center text-ink/[0.06] whitespace-nowrap select-none mt-8 -mb-[3vw]">
         Lontsie
       </p>
     </footer>

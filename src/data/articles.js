@@ -748,9 +748,9 @@ def create_refresh_token(user_id: int) -> str:
       de: "Mein Weg: von der Universität zur professionellen Entwicklung",
     },
     excerpt: {
-      fr: "De mes premiers pas en programmation jusqu'à l'ENSPD et mes missions en entreprise. Les étapes clés, les échecs et les découvertes.",
-      en: "From my first steps in programming to ENSPD and my work in companies. The key milestones, the failures and the discoveries.",
-      de: "Von meinen ersten Schritten im Programmieren bis zur ENSPD und meinen Einsätzen in Unternehmen. Die wichtigsten Etappen, Misserfolge und Entdeckungen.",
+      fr: "De mes premiers pas en programmation jusqu'à l'École Nationale Supérieure Polytechnique de Douala et mes missions en entreprise. Les étapes clés, les échecs et les découvertes.",
+      en: "From my first steps in programming to the École Nationale Supérieure Polytechnique de Douala and my work in companies. The key milestones, the failures and the discoveries.",
+      de: "Von meinen ersten Schritten im Programmieren bis zur École Nationale Supérieure Polytechnique de Douala und meinen Einsätzen in Unternehmen. Die wichtigsten Etappen, Misserfolge und Entdeckungen.",
     },
     category: { fr: "Carrière", en: "Career", de: "Karriere" },
     date: "2025-04-25",
@@ -779,14 +779,14 @@ def create_refresh_token(user_id: int) -> str:
         de: "Mit dem Abitur in der Tasche begann ich 2020 ein Informatikstudium an der Universität Yaoundé 1. Die Kurse zu Betriebssystemen und Netzwerken gaben mir die theoretischen Grundlagen, doch richtig programmieren gelernt habe ich außerhalb der Vorlesungen — mit eigenen Projekten, YouTube-Tutorials und viel Ausprobieren.",
       } },
       { type: "heading", text: {
-        fr: "L'ENSPD : la rigueur de l'ingénierie",
-        en: "ENSPD: the rigour of engineering",
-        de: "Die ENSPD: ingenieurwissenschaftliche Strenge",
+        fr: "L'École Nationale Supérieure Polytechnique de Douala : la rigueur de l'ingénierie",
+        en: "The École Nationale Supérieure Polytechnique de Douala: the rigour of engineering",
+        de: "Die École Nationale Supérieure Polytechnique de Douala: ingenieurwissenschaftliche Strenge",
       } },
       { type: "paragraph", text: {
-        fr: "Intégrer l'École Nationale Polytechnique de Douala en Génie Logiciel a été un tournant. Ici, on ne code pas juste pour que ça marche — on conçoit des systèmes. L'algorithmique, l'architecture logicielle, la gestion de projets : chaque matière m'a poussé à penser au-delà du code.",
-        en: "Joining the Software Engineering programme at the École Nationale Polytechnique de Douala was a turning point. Here, you don't just code until it works — you design systems. Algorithms, software architecture, project management: every subject pushed me to think beyond the code.",
-        de: "Der Einstieg in den Studiengang Softwaretechnik an der École Nationale Polytechnique de Douala war ein Wendepunkt. Hier programmiert man nicht nur, bis es läuft — man entwirft Systeme. Algorithmik, Softwarearchitektur, Projektmanagement: Jedes Fach hat mich dazu gebracht, über den Code hinaus zu denken.",
+        fr: "Intégrer l'École Nationale Supérieure Polytechnique de Douala en Génie Logiciel a été un tournant. Ici, on ne code pas juste pour que ça marche — on conçoit des systèmes. L'algorithmique, l'architecture logicielle, la gestion de projets : chaque matière m'a poussé à penser au-delà du code.",
+        en: "Joining the Software Engineering programme at the École Nationale Supérieure Polytechnique de Douala was a turning point. Here, you don't just code until it works — you design systems. Algorithms, software architecture, project management: every subject pushed me to think beyond the code.",
+        de: "Der Einstieg in den Studiengang Softwaretechnik an der École Nationale Supérieure Polytechnique de Douala war ein Wendepunkt. Hier programmiert man nicht nur, bis es läuft — man entwirft Systeme. Algorithmik, Softwarearchitektur, Projektmanagement: Jedes Fach hat mich dazu gebracht, über den Code hinaus zu denken.",
       } },
       { type: "quote", text: {
         fr: "L'école m'a appris à penser en systèmes. Le terrain m'a appris à livrer.",

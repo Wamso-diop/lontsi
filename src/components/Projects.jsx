@@ -12,6 +12,7 @@ import messagingApp from "../assets/sms2.webp";
 import pes from "../assets/pes.webp";
 import zenstocks from "../assets/zenstoks.webp";
 import mymoney from "../assets/money.webp";
+import edusmart from "../assets/edusmart.webp";
 import { tx, useLang } from "../i18n";
 import { useActiveIndex } from "../useActiveIndex";
 
@@ -22,6 +23,15 @@ const T = {
 };
 
 const projects = [
+  {
+    title: "EduSmart ENSPD",
+    description:
+      { fr: "Plateforme de cours en ligne de l'École nationale supérieure polytechnique de Douala : classes virtuelles en direct, présence automatique, contrôles continus en ligne, résultats et emploi du temps. Elle couvre toute l'école (12 départements, 33 filières), avec un pilote au département GIT.", en: "Online learning platform for the National Higher Polytechnic School of Douala: live virtual classes, automatic attendance, online continuous assessments, results and timetables. It covers the whole school (12 departments, 33 programmes), with a pilot in the GIT department.", de: "Online-Lernplattform der Nationalen Polytechnischen Hochschule Douala: virtuelle Live-Kurse, automatische Anwesenheit, Online-Leistungskontrollen, Ergebnisse und Stundenplan. Sie deckt die gesamte Hochschule ab (12 Fachbereiche, 33 Studiengänge), mit einem Pilotprojekt im Fachbereich GIT." },
+    tech: ["React", "FastAPI", "Jitsi"],
+    github: "https://github.com/Wamso-diop/EdusSmart",
+    demo: "https://edus-smart.vercel.app/connexion",
+    image: edusmart,
+  },
   {
 
     title: "ZenStocks",

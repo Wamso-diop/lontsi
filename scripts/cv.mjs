@@ -25,9 +25,9 @@ const T = {
   en: {
     title: "Résumé", job: "Full-Stack Developer", city: "Douala, Cameroon",
     about: "About me",
-    aboutText: "Software engineering student skilled in web development, programming and the design of IT solutions. Rigorous, independent and results-driven, I want to put my skills to work for a dynamic company, contribute to concrete projects and keep growing professionally.",
+    aboutText: "Software Engineering student with practical experience in web development, software engineering and the design of IT solutions. Rigorous, self-motivated and results-driven, I am eager to apply my technical skills to real-world projects, contribute to a dynamic team and continuously grow professionally.",
     skills: "Skills", certs: "Certifications", interests: "Interests", refs: "References", education: "Education", experience: "Work experience", projects: "Projects",
-    groups: [["Programming languages", "Python, JavaScript"], ["Frameworks", "Django, FastAPI, React, Tailwind CSS"], ["Databases", "PostgreSQL"], ["Tools", "Git, Docker, Linux"], ["Other", "Software architecture, security and networking"]],
+    groups: [["Programming Languages", "Python, JavaScript"], ["Frameworks & Libraries", "Django, FastAPI, React, Tailwind CSS"], ["Databases", "PostgreSQL"], ["Tools & Technologies", "Git, Docker, Linux"], ["Other Technical Skills", "Software Architecture, Cybersecurity, Networking"]],
     hobbies: ["Creative coding: personal projects that push the limits of programming", "Reading", "English classes"],
     refsText: "References available on request.",
   },

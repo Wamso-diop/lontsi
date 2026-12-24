@@ -14,7 +14,7 @@ export const projects = [
   {
     title: "EduSmart ENSPD",
     description:
-      { fr: "Plateforme de cours en ligne de l'École nationale supérieure polytechnique de Douala : classes virtuelles en direct, présence automatique, contrôles continus en ligne, résultats et emploi du temps. Elle couvre toute l'école (12 départements, 33 filières), avec un pilote au département GIT.", en: "Online learning platform for the National Higher Polytechnic School of Douala: live virtual classes, automatic attendance, online continuous assessments, results and timetables. It covers the whole school (12 departments, 33 programmes), with a pilot in the GIT department.", de: "Online-Lernplattform der Nationalen Polytechnischen Hochschule Douala: virtuelle Live-Kurse, automatische Anwesenheit, Online-Leistungskontrollen, Ergebnisse und Stundenplan. Sie deckt die gesamte Hochschule ab (12 Fachbereiche, 33 Studiengänge), mit einem Pilotprojekt im Fachbereich GIT." },
+      { fr: "Plateforme de cours en ligne de l'École nationale supérieure polytechnique de Douala : classes virtuelles en direct, présence automatique, contrôles continus en ligne, résultats et emploi du temps. Elle couvre toute l'école (12 départements, 33 filières), avec un pilote au département GIT.", en: "Online learning platform for the National Higher Polytechnic School of Douala: live virtual classes, automatic attendance, online continuous assessments, results and timetables. It covers the whole school (12 departments, 33 programs), with a pilot in the GIT department.", de: "Online-Lernplattform der Nationalen Polytechnischen Hochschule Douala: virtuelle Live-Kurse, automatische Anwesenheit, Online-Leistungskontrollen, Ergebnisse und Stundenplan. Sie deckt die gesamte Hochschule ab (12 Fachbereiche, 33 Studiengänge), mit einem Pilotprojekt im Fachbereich GIT." },
     tech: ["React", "FastAPI", "Jitsi"],
     github: "https://github.com/Wamso-diop/EdusSmart",
     demo: "https://edus-smart.vercel.app/connexion",
@@ -24,7 +24,7 @@ export const projects = [
 
     title: "ZenStocks",
     description:
-      { fr: "SaaS de gestion d'inventaire destiné aux commerçants africains, pour suivre stocks et ventes en temps réel.", en: "Inventory management SaaS for African retailers, to track stock and sales in real time.", de: "Bestandsverwaltungs-SaaS für afrikanische Händler, um Lager und Verkäufe in Echtzeit zu verfolgen." },
+      { fr: "SaaS de gestion d'inventaire destiné aux commerçants africains, pour suivre stocks et ventes en temps réel.", en: "Inventory management SaaS for African retailers, enabling real-time inventory and sales tracking.", de: "Bestandsverwaltungs-SaaS für afrikanische Händler, um Lager und Verkäufe in Echtzeit zu verfolgen." },
     tech: ["React", "FastAPI"],
     github: null,
     demo: "https://zenstocks-web.vercel.app/",
@@ -51,7 +51,7 @@ export const projects = [
   },
   {  title: { fr: "Plateforme Projets Universitaires", en: "University Projects Platform", de: "Plattform für Universitätsprojekte" },
     description:
-      { fr: "API de gestion de projets étudiants pour l'Université de Douala. Interface moderne avec gestion complète des workflows académiques.", en: "Student project management API for the University of Douala. Modern interface with full management of academic workflows.", de: "API zur Verwaltung studentischer Projekte für die Universität Douala. Moderne Oberfläche mit vollständiger Verwaltung akademischer Abläufe." },
+      { fr: "API de gestion de projets étudiants pour l'Université de Douala. Interface moderne avec gestion complète des workflows académiques.", en: "Student project management API for the University of Douala. Provides a modern interface for managing academic workflows.", de: "API zur Verwaltung studentischer Projekte für die Universität Douala. Moderne Oberfläche mit vollständiger Verwaltung akademischer Abläufe." },
     tech: ["Python", "FastAPI", "JavaScript"],
     github: "https://github.com/Wamso-diop/uniProjet",
     demo: "https://uniproject-alpha.vercel.app/",
@@ -87,7 +87,7 @@ export const projects = [
   {
     title: { fr: "App de Lecture PDF", en: "PDF Reader App", de: "PDF-Lese-App" },
     description:
-      { fr: "Application desktop pour extraire, analyser et lire des documents PDF. Optimisée pour l'automatisation documentaire.", en: "Desktop app to extract, analyse and read PDF documents. Optimised for document automation.", de: "Desktop-Anwendung zum Extrahieren, Analysieren und Lesen von PDF-Dokumenten. Optimiert für Dokumentenautomatisierung." },
+      { fr: "Application desktop pour extraire, analyser et lire des documents PDF. Optimisée pour l'automatisation documentaire.", en: "Desktop app to extract, analyze and read PDF documents. Optimized for document automation.", de: "Desktop-Anwendung zum Extrahieren, Analysieren und Lesen von PDF-Dokumenten. Optimiert für Dokumentenautomatisierung." },
     tech: ["Python", "Tkinter", "PyPDF2"],
     github: null,
     demo: null,

@@ -46,7 +46,7 @@ export const experiences = [
     role: { fr: "Développeur Frontend", en: "Frontend Developer", de: "Frontend-Entwickler" },
     company: "Unilym Service",
     year: 2023,
-    period: { fr: "juin 2023 – août 2024", en: "June 2023 – Aug 2024", de: "Juni 2023 – Aug. 2024" },
+    period: { fr: "juin 2023 – mai 2024", en: "June 2023 – May 2024", de: "Juni 2023 – Mai 2024" },
     location: { fr: "Mbouda, Cameroun", en: "Mbouda, Cameroon", de: "Mbouda, Kamerun" },
     description: [
       { fr: "Développement du site web avec React et Tailwind CSS", en: "Developed the company's website using React and Tailwind CSS", de: "Entwicklung der Website mit React und Tailwind CSS" },

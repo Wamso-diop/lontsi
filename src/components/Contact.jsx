@@ -121,8 +121,8 @@ const Contact = () => {
             </div>
 
             <a
-              href="/LontsieBoris.pdf"
-              download="CV_LONTSIE_YEMAGOU_BORIS.pdf"
+              href={`/cv-boris-lontsie-${lang}.pdf`}
+              download={`CV_LONTSIE_YEMAGOU_BORIS_${lang.toUpperCase()}.pdf`}
               className="inline-flex items-center gap-3 mt-10 text-ink border-b border-accent pb-1 hover:text-accent transition-colors"
             >
               <Download className="w-4 h-4" />

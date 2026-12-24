@@ -159,8 +159,8 @@ const Hero = () => {
                 {t.projects} <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="/LontsieBoris.pdf"
-                download="CV_LONTSIE_YEMAGOU_BORIS.pdf"
+                href={`/cv-boris-lontsie-${lang}.pdf`}
+                download={`CV_LONTSIE_YEMAGOU_BORIS_${lang.toUpperCase()}.pdf`}
                 className="text-sm text-gray-400 border-b border-line/20 pb-0.5 hover:text-accent hover:border-accent transition-colors"
               >
                 {t.cv}

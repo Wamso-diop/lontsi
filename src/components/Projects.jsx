@@ -13,20 +13,53 @@ const T = {
   de: { more: (n) => `Die anderen ${n} Projekte ansehen`, less: "Weniger anzeigen", kicker: "Projekte", title1: "Konkrete Projekte &", title2: "echte Lösungen", intro: "Jedes Projekt ist eine Gelegenheit, ein echtes Problem mit sauberem Code und modernen Technologien zu lösen.", all: "Alle ansehen", code: "Quellcode", demo: "Live-Demo" },
 };
 
-const ProjectLinks = ({ project, t }) => (
-  <div className="flex items-center gap-5 text-sm">
-    {project.github && (
-      <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-accent transition-colors">
-        <FaGithub size={14} /> {t.code}
-      </a>
-    )}
-    {project.demo && (
-      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-accent transition-colors">
-        <ArrowUpRight size={14} /> {t.demo}
-      </a>
-    )}
-  </div>
-);
+const linkClass = "inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line/15 bg-void text-ink hover:border-accent hover:text-accent transition-colors";
+
+const ProjectLinks = ({ project, t, className }) =>
+  (project.github || project.demo) && (
+    <div className={`flex flex-wrap items-center gap-3 text-sm ${className}`}>
+      {project.demo && (
+        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <ArrowUpRight size={14} /> {t.demo}
+        </a>
+      )}
+      {project.github && (
+        <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <FaGithub size={14} /> {t.code}
+        </a>
+      )}
+    </div>
+  );
+
+// Projet actif : l'image reste nette un instant, puis se floute et laisse apparaître les liens.
+const ProjectShot = ({ project, t, lang, active, className }) => {
+  const showLinks = active && Boolean(project.github || project.demo);
+  const transition = { duration: 0.4, delay: showLinks ? 0.6 : 0 };
+  return (
+    <div className={`relative overflow-hidden border border-line/10 bg-hull ${className}`}>
+      <motion.img
+        loading="lazy"
+        decoding="async"
+        src={project.image}
+        width={project.imageSize[0]}
+        height={project.imageSize[1]}
+        alt={tx(project.title, lang)}
+        initial={{ filter: "blur(0px)" }}
+        animate={{ filter: showLinks ? "blur(1.5px)" : "blur(0px)" }}
+        transition={transition}
+        className="block w-full h-auto"
+      />
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: showLinks ? 1 : 0 }}
+        transition={transition}
+        className={`absolute inset-0 flex items-center justify-center bg-void/20 focus-within:opacity-100! ${showLinks ? "" : "pointer-events-none"}`}
+      >
+        <ProjectLinks project={project} t={t} className="justify-center" />
+      </motion.div>
+    </div>
+  );
+};
 
 const Projects = () => {
   const { lang } = useLang();
@@ -50,27 +83,20 @@ const Projects = () => {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20">
         {/* Aperçu fixe : il suit le projet lu (ou survolé) à droite. */}
         <div className="hidden lg:block lg:sticky lg:top-32 self-start">
-          <div>
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-line/10 bg-hull shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(212,242,60,0.25)]">
-              <AnimatePresence initial={false}>
-                <motion.img
-                  key={current.image}
-                  src={current.image}
-                  alt={tx(current.title, lang)}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="absolute inset-0 w-full h-full object-cover object-left-top"
-                />
-              </AnimatePresence>
-              {/* Reflet de vitre sur l'écran. */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/40 pointer-events-none" />
-            </div>
-            <div className="flex items-center justify-between mt-5">
-              <p className="text-lg text-gray-400">{tx(current.title, lang)}</p>
-              <ProjectLinks project={current} t={t} />
-            </div>
+          {/* Hauteur réservée = capture la plus haute (FaceAttend) ; chaque image garde son propre format. */}
+          <div className="relative aspect-[1200/1038]">
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={current.image}
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+                className="absolute inset-x-0 top-0"
+              >
+                <ProjectShot project={current} t={t} lang={lang} active className="rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(212,242,60,0.25)]" />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
@@ -84,11 +110,7 @@ const Projects = () => {
                 onMouseEnter={() => setActive(i)}
                 className={`py-8 sm:py-10 first:pt-0 border-b border-line/10 last:border-0 ${!showAll && i >= MOBILE_COUNT ? "hidden lg:block" : ""}`}
               >
-                <img loading="lazy" decoding="async"
-                  src={project.image}
-                  alt={tx(project.title, lang)}
-                  className="lg:hidden w-full aspect-[16/10] object-cover object-left-top rounded-xl border border-line/10 mb-6"
-                />
+                <ProjectShot project={project} t={t} lang={lang} active={isActive} className="lg:hidden rounded-xl mb-6" />
                 <div className="flex flex-wrap gap-2 mb-3">
                   {project.tech.map((tech) => (
                     <span key={tech} className="px-2.5 py-1 rounded-full border border-line/10 text-xs text-gray-400">
@@ -106,9 +128,7 @@ const Projects = () => {
                 <p className={`mt-3 leading-relaxed max-w-xl transition-colors duration-500 ${isActive ? "text-gray-300" : "text-gray-500"}`}>
                   {tx(project.description, lang)}
                 </p>
-                <div className="mt-4 lg:hidden">
-                  <ProjectLinks project={project} t={t} />
-                </div>
+                <ProjectLinks project={project} t={t} className="mt-5 max-lg:hidden" />
               </li>
             );
           })}

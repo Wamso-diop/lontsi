@@ -19,6 +19,7 @@ export const projects = [
     github: "https://github.com/Wamso-diop/EdusSmart",
     demo: "https://edus-smart.vercel.app/connexion",
     image: edusmart,
+    imageSize: [1854, 922],
   },
   {
 
@@ -29,6 +30,7 @@ export const projects = [
     github: null,
     demo: "https://getzenstock.com/",
     image: zenstocks,
+    imageSize: [1600, 974],
   },
   {
     title: "MyMoney",
@@ -39,6 +41,7 @@ export const projects = [
     github: "https://github.com/Wamso-diop/MyMoney",
     demo: "https://my-money-gamma-seven.vercel.app",
     image: mymoney,
+    imageSize: [1600, 731],
   },
   {
     title: { fr: "Pôle d'Excellence", en: "Pôle d'Excellence", de: "Pôle d'Excellence" },
@@ -48,6 +51,7 @@ export const projects = [
     github: null,
     demo: "https://www.poledexcellence.com/fr",
     image: pes,
+    imageSize: [1386, 646],
   },
   {  title: { fr: "Plateforme Projets Universitaires", en: "University Projects Platform", de: "Plattform für Universitätsprojekte" },
     description:
@@ -56,6 +60,7 @@ export const projects = [
     github: "https://github.com/Wamso-diop/uniProjet",
     demo: "https://uniproject-alpha.vercel.app/",
     image: unitProject,
+    imageSize: [1600, 752],
   },
   {
     title: { fr: "Système de Vente en Ligne", en: "Online Sales System", de: "Online-Verkaufssystem" },
@@ -65,6 +70,7 @@ export const projects = [
     github: "https://github.com/Wamso-diop/SaleSystem",
     demo: "https://salesystem.vercel.app/",
     image: saleSystem,
+    imageSize: [1600, 752],
   },
   {
     title: { fr: "FaceAttend – Reconnaissance Faciale", en: "FaceAttend – Facial Recognition", de: "FaceAttend – Gesichtserkennung" },
@@ -74,6 +80,7 @@ export const projects = [
     github: "https://github.com/Wamso-diop/faceID",
     demo: null,
     image: faceAttend,
+    imageSize: [1200, 1038],
   },
   {
     title: { fr: "Plateforme E-Commerce", en: "E-Commerce Platform", de: "E-Commerce-Plattform" },
@@ -83,6 +90,7 @@ export const projects = [
     github: "https://github.com/Wamso-diop/RADIOS",
     demo: null,
     image: ecommerce,
+    imageSize: [1600, 722],
   },
   {
     title: { fr: "App de Lecture PDF", en: "PDF Reader App", de: "PDF-Lese-App" },
@@ -92,6 +100,7 @@ export const projects = [
     github: null,
     demo: null,
     image: pdfApp,
+    imageSize: [960, 600],
   },
   {
     title: { fr: "Système d'Envoi de Messages", en: "Messaging System", de: "Nachrichtenversandsystem" },
@@ -101,5 +110,6 @@ export const projects = [
     github: "https://github.com/Wamso-diop/ashtag",
     demo: null,
     image: messagingApp,
+    imageSize: [966, 700],
   },
 ];

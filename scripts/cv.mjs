@@ -17,28 +17,29 @@ const T = {
     title: "Curriculum vitae", job: "Développeur Full-Stack", city: "Douala, Cameroun",
     about: "À propos de moi",
     aboutText: "Étudiant ingénieur en Génie Logiciel, doté de compétences en développement web, programmation et conception de solutions informatiques. Rigoureux, autonome et orienté résultats, je souhaite mettre mes compétences au service d'une entreprise dynamique, contribuer à des projets concrets et poursuivre mon développement professionnel.",
-    skills: "Compétences", certs: "Certifications", interests: "Intérêts", refs: "Références", education: "Diplômes", experience: "Expériences professionnelles", projects: "Projets réalisés",
+    skills: "Compétences", certs: "Certifications", interests: "Intérêts", education: "Diplômes", experience: "Expériences professionnelles", projects: "Projets réalisés",
     groups: [["Langages", "Python, JavaScript"], ["Frameworks", "Django, FastAPI, React, Tailwind CSS"], ["Bases de données", "PostgreSQL"], ["Outils", "Git, Docker, Linux"], ["Autres", "Architecture logicielle, sécurité et réseaux"]],
+    languages: "Langues", spoken: [["Langue maternelle", "Courant"], ["Français", "Courant"], ["Anglais", "A2"]],
     hobbies: ["Codage créatif : projets personnels pour repousser les limites de la programmation", "Lecture", "Cours d'anglais"],
-    refsText: "Références disponibles sur demande.",
   },
   en: {
     title: "Résumé", job: "Full-Stack Developer", city: "Douala, Cameroon",
     about: "About me",
     aboutText: "Software Engineering student with practical experience in web development, software engineering and the design of IT solutions. Rigorous, self-motivated and results-driven, I am eager to apply my technical skills to real-world projects, contribute to a dynamic team and continuously grow professionally.",
-    skills: "Skills", certs: "Certifications", interests: "Interests", refs: "References", education: "Education", experience: "Work experience", projects: "Projects",
+    skills: "Skills", certs: "Certifications", interests: "Interests", education: "Education", experience: "Work experience", projects: "Projects",
     groups: [["Programming Languages", "Python, JavaScript"], ["Frameworks & Libraries", "Django, FastAPI, React, Tailwind CSS"], ["Databases", "PostgreSQL"], ["Tools & Technologies", "Git, Docker, Linux"], ["Other Technical Skills", "Software Architecture, Cybersecurity, Networking"]],
+    languages: "Languages", spoken: [["Native language", "Fluent"], ["French", "Fluent"], ["English", "A2"]],
     hobbies: ["Creative coding: personal projects that push the limits of programming", "Reading", "English classes"],
-    refsText: "References available on request.",
   },
   de: {
     title: "Lebenslauf", job: "Full-Stack-Entwickler", city: "Douala, Kamerun",
     about: "Über mich",
-    aboutText: "Ingenieurstudent der Softwaretechnik mit Kenntnissen in Webentwicklung, Programmierung und der Konzeption von IT-Lösungen. Sorgfältig, selbstständig und ergebnisorientiert möchte ich meine Fähigkeiten in einem dynamischen Unternehmen einsetzen, an konkreten Projekten mitwirken und mich beruflich weiterentwickeln.",
-    skills: "Kompetenzen", certs: "Zertifizierungen", interests: "Interessen", refs: "Referenzen", education: "Ausbildung", experience: "Berufserfahrung", projects: "Projekte",
+    aboutText: "Student der Softwaretechnik mit Kenntnissen in Webentwicklung, Programmierung und der Konzeption von IT-Lösungen. Sorgfältig, selbstständig und ergebnisorientiert möchte ich meine Fähigkeiten in einem dynamischen Unternehmen einsetzen, an konkreten Projekten mitwirken und mich beruflich weiterentwickeln.",
+    skills: "Kompetenzen", certs: "Zertifizierungen", interests: "Interessen", education: "Ausbildung", experience: "Berufserfahrung", projects: "Projekte",
     groups: [["Programmiersprachen", "Python, JavaScript"], ["Frameworks", "Django, FastAPI, React, Tailwind CSS"], ["Datenbanken", "PostgreSQL"], ["Tools", "Git, Docker, Linux"], ["Weiteres", "Softwarearchitektur, Sicherheit und Netzwerke"]],
-    hobbies: ["Kreatives Programmieren: persönliche Projekte, die die Grenzen des Programmierens ausloten", "Lesen", "Englischkurse"],
-    refsText: "Referenzen auf Anfrage.",
+    // L'allemand ne figure que sur le CV allemand (choix voulu).
+    languages: "Sprachen", spoken: [["Muttersprache", "Fließend"], ["Französisch", "Fließend"], ["Englisch", "A2"], ["Deutsch", "A1"]],
+    hobbies: ["Kreatives Programmieren: persönliche Projekte, die die Grenzen des Programmierens ausloten", "Lesen", "Deutschkurse"],
   },
 };
 
@@ -115,8 +116,8 @@ const page = (lang, tx, fonts, { experiences, education, projects, certification
 </div>
 <section class="projects">${h2(t.projects)}${projects.filter((p) => p.cv !== false).map((p) => `<div class="project"><h3>${x(p.title)}</h3><div><p>${x(p.description)}</p><p class="org">${esc(p.tech.join(", "))}${p.demo || p.github ? ` – ${link(p.demo || p.github)}` : ""}</p></div></div>`).join("")}</section>
 <div class="grid">
+  <section>${h2(t.languages)}${t.spoken.map(([k, v]) => `<p><b>${esc(k)}</b> – ${esc(v)}</p>`).join("")}</section>
   <section>${h2(t.interests)}<ul>${t.hobbies.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></section>
-  <section>${h2(t.refs)}<p>${esc(t.refsText)}</p></section>
 </div>
 </html>`;
 };

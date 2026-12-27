@@ -27,7 +27,7 @@ export const projects = [
       { fr: "SaaS de gestion d'inventaire destiné aux commerçants africains, pour suivre stocks et ventes en temps réel.", en: "Inventory management SaaS for African retailers, enabling real-time inventory and sales tracking.", de: "Bestandsverwaltungs-SaaS für afrikanische Händler, um Lager und Verkäufe in Echtzeit zu verfolgen." },
     tech: ["React", "FastAPI"],
     github: null,
-    demo: "https://zenstocks-web.vercel.app/",
+    demo: "https://getzenstock.com/",
     image: zenstocks,
   },
   {
